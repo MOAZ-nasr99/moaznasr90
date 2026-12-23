@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة إيجوث الإسكندرية | E.G.O.T.H. VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-2: #0d1629;
+      --gold: #d4af37;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; font-family: "Cairo", system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 90% 100%, rgba(56, 189, 248, 0.1) 0%, transparent 45%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(13, 22, 41, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f3d27a 0%, #d4af37 55%, #b88a1e 100%);
+    }
+    .egoth-emblem {
+      background: radial-gradient(circle at 30% 25%, #1e293b 0%, #070d19 75%);
+      border: 2px solid rgba(212, 175, 55, 0.78);
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.24), inset 0 0 12px rgba(212, 175, 55, 0.14);
+    }
+    .fade-in { animation: fadeIn 0.28s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-card input:checked + .option-label {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.14);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45);
+    }
+    .reader-content h4 {
+      color: #f3d27a;
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .reader-content ul {
+      list-style: disc;
+      padding-right: 20px;
+      margin: 6px 0 10px;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+    .reader-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.85rem;
+    }
+    .reader-content th {
+      background: rgba(212, 175, 55, 0.16);
+      color: #f3d27a;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 8px;
+      text-align: right;
+    }
+    .reader-content td {
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 8px;
+      color: #e2e8f0;
+      background: rgba(7, 13, 25, 0.55);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .stat-tile {
+      background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), rgba(13, 22, 41, 0.92));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .stat-val { font-size: 1.05rem; font-weight: 900; color: #f3d27a; line-height: 1.2; }
+    .stat-lbl { font-size: 0.72rem; color: #cbd5e1; margin-top: 3px; }
+    .callout-trap {
+      border-right: 4px solid #f43f5e;
+      background: rgba(244, 63, 94, 0.1);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.86rem;
+      color: #fecdd3;
+    }
+    .callout-star {
+      border-right: 4px solid #d4af37;
+      background: rgba(212, 175, 55, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.86rem;
+      color: #fef3c7;
+    }
+    .pill-nav-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(7, 13, 25, 0.85);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill-nav-btn:hover, .pill-nav-btn.active {
+      background: linear-gradient(135deg, #f3d27a, #d4af37);
+      color: #070d19;
+      border-color: transparent;
+    }
+    .flash-card {
+      background: rgba(13, 22, 41, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 8px 0;
+    }
+    .answer-chip {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .mini-q-card {
+      background: rgba(7, 13, 25, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    .mini-q-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      background: rgba(212, 175, 55, 0.16);
+      color: #f3d27a;
+    }
+    .compare-box {
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(13, 22, 41, 0.85);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- الشريط العلوي بعد تسجيل الدخول -->
+  <header id="topBar" class="hidden sticky top-0 z-30 glass border-b border-amber-500/25">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <div class="egoth-emblem w-12 h-12 rounded-full flex items-center justify-center shrink-0 overflow-hidden p-1">
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="شعار إيجوث الإسكندرية">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#d4af37" stroke-width="3" />
+            <path d="M22 34 L36 30 L42 20 L47 29 L68 23 L71 28 L52 36 L58 45 L51 47 L43 38 L25 41 Z" fill="#f3d27a" />
+            <rect x="17" y="52" width="66" height="20" rx="5" fill="#070d19" stroke="#d4af37" stroke-width="2.2" />
+            <text x="50" y="66" text-anchor="middle" fill="#f3d27a" font-size="11.5" font-weight="900">E.G.O.T.H</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm sm:text-base text-amber-200">منصة إيجوث الإسكندرية (E.G.O.T.H.)</h1>
+          <p class="text-[11px] sm:text-xs text-slate-300" id="sessionCodeBadge">كود الجلسة: --</p>
+        </div>
+      </div>
+
+      <button id="logoutBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 border border-slate-700 transition cursor-pointer">
+        خروج
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 min-h-[calc(100vh-76px)] flex flex-col justify-center">
+
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginScreen" class="w-full max-w-lg mx-auto fade-in">
+      <div class="glass rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/60">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="egoth-emblem w-24 h-24 rounded-full flex items-center justify-center p-2 mb-4">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="شعار جروب إيجوث الإسكندرية">
+              <circle cx="60" cy="60" r="55" fill="none" stroke="#d4af37" stroke-width="3.2" />
+              <rect x="18" y="50" width="84" height="24" rx="6" fill="#070d19" stroke="#d4af37" stroke-width="2.4" />
+              <text x="60" y="66" text-anchor="middle" fill="#f3d27a" font-size="13.5" font-weight="900">E.G.O.T.H.</text>
+              <text x="60" y="92" text-anchor="middle" fill="#d4af37" font-size="8.5" font-weight="700">ALEXANDRIA</text>
+            </svg>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35 mb-3">
+            E.G.O.T.H. Alexandria • VIP
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">بوابة الاختبارات وملخصات PDF</h1>
+          <p class="text-slate-300/80 text-sm leading-relaxed">
+            أدخل كود الدخول لفتح <span class="text-amber-300 font-bold">9 مواد (5 صفحات لكل مادة)</span> وبنك أسئلة فريد من <span class="text-amber-300 font-bold">60 سؤالاً بدون تكرار</span>.
+          </p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="accessCodeInput" class="block text-sm font-bold text-amber-100 mb-2">كود الدخول (Access Code)</label>
+            <input id="accessCodeInput" type="text" autocomplete="off" placeholder="MOAZ-XXXXXX" dir="ltr" class="w-full px-4 py-3.5 rounded-2xl bg-[#070d19] border border-amber-500/30 text-amber-100 text-center font-bold tracking-widest uppercase placeholder:text-slate-500 placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 transition" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="fillDemoCodeBtn" class="text-xs font-bold text-amber-300 hover:underline cursor-pointer">
+              تعبئة كود تجريبي سريع
+            </button>
+            <span class="text-[11px] text-slate-400">وضع المعاينة يعمل محلياً تلقائياً</span>
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="w-full py-3.5 px-6 rounded-2xl gold-gradient text-[#070d19] font-black text-base shadow-lg shadow-amber-500/20 hover:brightness-105 active:scale-[0.99] transition cursor-pointer">
+            تفعيل الكود ودخول المنصة
+          </button>
+        </form>
+
+        <div id="authMessage" class="hidden mt-4 p-3 rounded-xl text-xs sm:text-sm font-bold text-center"></div>
+
+        <div class="mt-6 pt-5 border-t border-slate-800/80 text-center space-y-2.5">
+          <p class="text-xs text-slate-300">للتواصل مع مسؤول الدفعة:</p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <a href="https://wa.me/201279000655" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold transition">واتساب: 01279000655</a>
+            <a href="tel:01279000655" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#070d19] hover:bg-slate-800 text-amber-200 border border-amber-500/30 text-xs font-extrabold transition">اتصال: 01279000655</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-center px-2 text-xs text-slate-400"><span>إعداد: moaz el zoz</span></div>
+    </section>
+
+    <!-- التطبيق الرئيسي -->
+    <section id="mainApp" class="hidden w-full fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-500/20">
+        <div class="flex flex-wrap gap-2">
+          <button data-tab="pdfs" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold gold-gradient text-[#070d19] shadow-md shadow-amber-500/15 cursor-pointer transition">📚 ملخصات PDF (9 مواد • 5 صفحات)</button>
+          <button data-tab="exams" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#0d1629] text-slate-200 border border-amber-500/25 hover:border-amber-400/60 cursor-pointer transition">📝 الامتحانات (60 سؤال بدون تكرار)</button>
+        </div>
+        <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-slate-300">الامتحانات المنجزة: <span id="completedCount" class="text-amber-300 font-black">0 / 9</span></div>
+      </div>
+
+      <!-- تبويب الملخصات -->
+      <div id="pdfsTab" class="fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-200">خانات ملخصات إيجوث الإسكندرية (VIP)</h2>
+          <p class="text-slate-300/80 text-sm mt-1">كل مادة تحتوي على تقسيم كامل من 5 صفحات + جداول مقارنة + فخاخ الامتحان + بنك 60 سؤالاً.</p>
+        </div>
+        <div id="pdfCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- تبويب الامتحانات -->
+      <div id="examsTab" class="hidden fade-in">
+        <div class="glass rounded-3xl p-5 sm:p-7 max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+            <div>
+              <h2 id="examSubjectTitle" class="text-xl sm:text-2xl font-black text-amber-200">امتحان المادة</h2>
+              <p id="examMetaSubtitle" class="text-xs text-slate-400 mt-0.5">أسئلة فريدة 100% بدون تكرار مع تصحيح فوري وزر «خلصت ✓» للمقالي.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="resetExamBtn" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/35 text-xs sm:text-sm font-extrabold cursor-pointer transition">↺ إعادة ضبط (أسئلة جديدة)</button>
+              <button type="button" id="topStopExamBtn" class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 text-xs sm:text-sm font-extrabold cursor-pointer transition">⏸️ عرض النتيجة الآن</button>
+              <select id="questionTypeFilter" class="px-3.5 py-2.5 rounded-xl bg-[#070d19] border border-slate-700 text-amber-200 text-xs sm:text-sm font-bold">
+                <option value="all">كل الأنواع (فريد)</option>
+                <option value="mcq">اختيارات فقط</option>
+                <option value="tf">صح وخطأ فقط</option>
+                <option value="essay">مقالي فقط</option>
+              </select>
+              <select id="subjectSelect" class="px-4 py-2.5 rounded-xl bg-[#070d19] border border-amber-500/35 text-amber-100 text-sm font-bold"></select>
+            </div>
+          </div>
+
+          <!-- شريط الرجوع لمجموعات الأسئلة القديمة -->
+          <div id="examSetsBar" class="hidden mb-4 p-3 rounded-2xl bg-[#070d19]/90 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-200">مجموعات الأسئلة المحفوظة لهذه المادة:</span>
+            <div id="examSetsButtons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="mb-5">
+            <div class="flex justify-between text-xs font-bold text-slate-400 mb-1.5">
+              <span id="progressText">تمت الإجابة على 0 من 0</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="w-full h-2 bg-[#070d19] rounded-full overflow-hidden border border-slate-800">
+              <div id="progressBar" class="h-full gold-gradient rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="questionsContainer" class="space-y-4"></div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <p id="saveStatusText" class="text-xs text-slate-400">يمكنك حفظ تقدمك واستكماله لاحقاً أو إيقاف الامتحان وعرض النتيجة.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="saveProgressBtn" class="px-4 py-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 font-extrabold text-xs sm:text-sm cursor-pointer transition">💾 حفظ التقدم</button>
+              <button type="button" id="stopExamBtn" class="px-4 py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 font-extrabold text-xs sm:text-sm cursor-pointer transition">⏸️ إيقاف وعرض النتيجة</button>
+              <button id="submitExamBtn" class="px-7 py-3 rounded-2xl gold-gradient text-[#070d19] font-black text-sm sm:text-base shadow-lg shadow-amber-500/20 cursor-pointer">تسليم الامتحان</button>
+            </div>
+          </div>
+
+          <div id="resultBox" class="hidden mt-6 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة قراءة الملخص -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass w-full max-w-3xl rounded-3xl p-5 sm:p-7 shadow-2xl border border-amber-400/40 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-amber-500/25">
+        <div>
+          <span id="readerBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-1"></span>
+          <h3 id="readerTitle" class="text-lg sm:text-2xl font-black text-amber-200">عنوان الملخص</h3>
+        </div>
+        <button id="closeReaderBtn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 font-bold text-xl cursor-pointer shrink-0">×</button>
+      </div>
+
+      <div id="readerBody" class="reader-content py-4 overflow-y-auto flex-1 space-y-2"></div>
+
+      <div class="pt-3 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-2">
+        <div id="readerSectionPills" class="flex flex-wrap gap-1.5">
+        <button type="button" data-sec="full" class="pill-nav-btn active">الملخص كامل</button>
+        <button type="button" data-sec="pages5" class="pill-nav-btn">5 صفحات شاملة</button>
+        <button type="button" data-sec="compare" class="pill-nav-btn">قارن</button>
+        <button type="button" data-sec="overview" class="pill-nav-btn">نظرة سريعة</button>
+        <button type="button" data-sec="rules" class="pill-nav-btn">قواعد وحفظ</button>
+        <button type="button" data-sec="tables" class="pill-nav-btn">جداول المقارنة</button>
+        <button type="button" data-sec="traps" class="pill-nav-btn">فخاخ الامتحان</button>
+        <button type="button" data-sec="bank" class="pill-nav-btn">بنك الأسئلة</button>
+      </div>
+        <button type="button" id="toggleAnswersBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-extrabold border border-emerald-400/35 cursor-pointer">إخفاء / إظهار الإجابات</button>
+      </div>
+
+      <div class="pt-3 mt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+          <input id="readerSearchInput" type="text" placeholder="ابحث داخل الملخص..." class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl bg-[#070d19] border border-slate-700 text-amber-100 text-xs sm:text-sm" />
+          <button type="button" id="readerDownloadLink" class="px-4 py-2 rounded-xl bg-[#070d19] hover:bg-slate-800 text-amber-200 text-xs sm:text-sm font-bold border border-amber-500/30 cursor-pointer">طباعة / PDF</button>
+        </div>
+        <button id="readerStartExamBtn" class="px-5 py-2.5 rounded-xl gold-gradient text-[#070d19] text-xs sm:text-sm font-black cursor-pointer">ابدأ امتحان هذه المادة ←</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RTDB_URL = "https://moaz-8a0f0-default-rtdb.firebaseio.com";
+
+    function build5PagesRichHtml(subjectTitle, p1, p2, p3, p4, p5, comparisons) {
+      const pages = [
+        { title: "الصفحة 1: المفاهيم والأساسيات", data: p1 },
+        { title: "الصفحة 2: صح وخطأ (تدريب سريع)", data: p2 },
+        { title: "الصفحة 3: اختيارات متعددة (MCQ)", data: p3 },
+        { title: "الصفحة 4: سؤال وإجابة (مقالي)", data: p4 },
+        { title: "الصفحة 5: قارن + خلاصة الامتحان", data: p5 }
+      ];
+      const pagesHtml = pages.map((pg, idx) => {
+        if (idx === 1) {
+          return `<h4>${pg.title}</h4>` + pg.data.map((q, i) => `
+            <div class="mini-q-card">
+              <span class="mini-q-tag">صح / خطأ</span>
+              <div class="text-sm font-bold text-white">${i + 1}. ${q.q}</div>
+              <div class="answer-chip">الإجابة: ${q.ans} — ${q.note}</div>
+            </div>
+          `).join("");
+        }
+        if (idx === 2) {
+          return `<h4>${pg.title}</h4>` + pg.data.map((q, i) => `
+            <div class="mini-q-card">
+              <span class="mini-q-tag">اختيارات</span>
+              <div class="text-sm font-bold text-white">${i + 1}. ${q.q}</div>
+              <div class="text-xs text-slate-300 mt-1">الخيارات: ${q.opts.join(" | ")}</div>
+              <div class="answer-chip">الاختيار الصحيح: ${q.ans}</div>
+            </div>
+          `).join("");
+        }
+        if (idx === 3) {
+          return `<h4>${pg.title}</h4>` + pg.data.map((q, i) => `
+            <div class="mini-q-card">
+              <span class="mini-q-tag">سؤال وإجابة</span>
+              <div class="text-sm font-bold text-white">س${i + 1}: ${q.q}</div>
+              <div class="answer-chip">ج: ${q.a}</div>
+            </div>
+          `).join("");
+        }
+        if (idx === 4) {
+          const cmpHtml = (comparisons || []).map(c => `
+            <div class="compare-box">
+              <div class="text-xs font-black text-sky-300 mb-1">قارن بين: ${c.pair}</div>
+              <div class="text-xs text-slate-200 leading-relaxed">${c.diff}</div>
+            </div>
+          `).join("");
+          return `<h4>${pg.title}</h4><ul>${pg.data.map(li => `<li>${li}</li>`).join("")}</ul>${cmpHtml}`;
+        }
+        return `<h4>${pg.title}</h4><ul>${pg.data.map(li => `<li>${li}</li>`).join("")}</ul>`;
+      }).join("");
+      return `<div class="callout-star"><strong>${subjectTitle}:</strong> 5 صفحات متكاملة تجمع (صح وخطأ + اختيارات + سؤال وإجابة + قارن) للمراجعة السريعة.</div>${pagesHtml}`;
+    }
+
+    function buildCompareOnlyHtml(comparisons) {
+      return `<h4>مقارنات مباشرة (قارن)</h4>` + (comparisons || []).map(c => `
+        <div class="compare-box">
+          <div class="text-sm font-black text-amber-300 mb-1">${c.pair}</div>
+          <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">${c.diff}</div>
+        </div>
+      `).join("");
+    }
+
+    const PDF_SUMMARIES = [
+      {
+        id: "etiquette",
+        title: "ملخص الإتيكيت والبروتوكول VIP",
+        pages: "5 صفحات",
+        icon: "🎩",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، زرياب، جرونروس، والمراسلات.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "93%", lbl: "غير لفظي" }, { val: "55/38/7", lbl: "الانطباع" }, { val: "10/5 & 30s", lbl: "الاستقبال" }],
+        comparisons: [
+          { pair: "الإتيكيت vs البروتوكول", diff: "الإتيكيت عرفي اختياري ينظم سلوك الفرد؛ البروتوكول رسمي مكتوب وملزم للمراسم والدبلوماسية." },
+          { pair: "اللياقة vs اللباقة", diff: "اللياقة احترام مشاعر الآخرين؛ اللباقة اختيار الكلمة الأنسب في المواقف الحرجة." },
+          { pair: "الجودة التقنية vs الوظيفية", diff: "التقنية = ماذا يحصل عليه النزيل؛ الوظيفية = كيف تُقدّم الخدمة (وهي الأهم في الانطباع)." },
+          { pair: "الاتصال اللفظي vs غير اللفظي", diff: "اللفظي 7% (الكلمات)؛ غير اللفظي 93% (لغة الجسد 55% + نبرة الصوت 38%)." },
+          { pair: "المسافة الشخصية vs الرسمية", diff: "الشخصية/الأصدقاء 60–120 سم؛ الرسمية/المهنية أكثر من 120 سم؛ الحميمة أقل من 60 سم." }
+        ],
+        sections: {
+          overview: `<div class="callout-star"><strong>(*) قاعدة الفاينل:</strong> الإتيكيت عرفي اختياري ينظم تصرف الفرد، والبروتوكول مكتوب ملزم ينظم المراسم.</div><ul><li><strong>زرياب:</strong> مبتكر الذوق العام وتنظيم الوجبات الثلاثية.</li><li><strong>لحظة الحقيقة:</strong> نقطة التماس التي يتشكل فيها انطباع النزيل.</li></ul>`,
+          rules: `<ul><li>الانطباع الأول: المظهر 55% + الصوت 38% + الكلام 7%.</li><li>الرد على الهاتف قبل الرنة الثالثة، وبطاقة الاسم على اليسار.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>وجه المقارنة</th><th>الإتيكيت (Etiquette)</th><th>البروتوكول (Protocol)</th></tr></thead>
+              <tbody>
+                <tr><td>الأصل اللغوي</td><td>فرنسي (البطاقة / التذكرة)</td><td>إغريقي (الغلاف / الصفحات الأولى)</td></tr>
+                <tr><td>الإلزامية</td><td>عرفي اختياري يتطور بالثقافة</td><td>مكتوب وملزم في المراسم والدبلوماسية</td></tr>
+                <tr><td>نطاق التنظيم</td><td>سلوك الفرد ومظهره وتعامله</td><td>تراتبية الاستقبال والجلوس والوفود</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>العنصر</th><th>اللياقة (Courtesy)</th><th>اللباقة (Tact)</th></tr></thead>
+              <tbody>
+                <tr><td>الجوهر</td><td>الاحترام واللطف العام مع الجميع</td><td>انتقاء العبارة والتصرف الأنسب في الأزمات</td></tr>
+                <tr><td>مثال فندقي</td><td>الترحيب بالاسم والابتسامة</td><td>تحويل شكوى تأخر الغرفة لترقية أو حل فوري</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>نموذج جرونروس / SERVQUAL</th><th>التطبيق في الضيافة</th></tr></thead>
+              <tbody>
+                <tr><td>الجودة التقنية (Technical)</td><td>نظافة الغرفة، سرعة الإنترنت، جودة الطعام</td></tr>
+                <tr><td>الجودة الوظيفية (Functional)</td><td>بشاشة الاستقبال، سرعة الرد، حفظ تفضيلات النزيل</td></tr>
+                <tr><td>الموثوقية والاستجابة</td><td>الالتزام بالموعد والرد قبل الرنة الثالثة</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">المنديل بعد الطعام يُوضع على يسار الطبق دون طيّه بإحكام.</div>`,
+          pages5: build5PagesRichHtml(
+            "الإتيكيت والبروتوكول",
+            ["أصل كلمة Etiquette فرنسي (البطاقة) وأصل Protocol إغريقي.", "قاعدة 10/5 للاستقبال وقاعدة 30 ثانية لعدم ترك الضيف منتظراً."],
+            [
+              { q: "الإتيكيت قواعد قانونية ملزمة دولياً.", ans: "خطأ", note: "عرفي اختياري" },
+              { q: "يُفضل الرد على الهاتف قبل الرنة الثالثة.", ans: "صح", note: "معيار الضيافة" },
+              { q: "بطاقة الاسم تُوضع على الجانب الأيمن دائماً.", ans: "خطأ", note: "اليسار لسهولة القراءة" }
+            ],
+            [
+              { q: "نسبة تأثير المظهر في الانطباع الأول:", opts: ["55%", "38%", "7%"], ans: "55%" },
+              { q: "إرسال بريد إلكتروني بأحرف كبيرة كاملة يُفهم كـ:", opts: ["صراخ", "ترحيب", "اختصار"], ans: "صراخ" }
+            ],
+            [
+              { q: "ما المقصود بلحظة الحقيقة (Moment of Truth)؟", a: "أي نقطة تماس بين النزيل والفندق يتشكل فيها حكمه على الخدمة." },
+              { q: "ما دور زرياب في تاريخ الضيافة؟", a: "تطوير الذوق العام وتقسيم الوجبات والمناديل المتخصصة." }
+            ],
+            ["المسافة الرسمية أكبر من 120 سم.", "الرد على الرسائل المهنية خلال 24-48 ساعة."],
+            [
+              { pair: "الإتيكيت vs البروتوكول", diff: "الإتيكيت عرفي اختياري ينظم سلوك الفرد؛ البروتوكول رسمي مكتوب وملزم للمراسم والدبلوماسية." },
+              { pair: "اللياقة vs اللباقة", diff: "اللياقة احترام مشاعر الآخرين؛ اللباقة اختيار الكلمة الأنسب في المواقف الحرجة." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "tourism",
+        title: "ملخص السياحة والبيئة VIP",
+        pages: "5 صفحات",
+        icon: "🌍",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، المحميات، والموسمية.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "24h-1yr", lbl: "السائح" }, { val: "5%", lbl: "المحميات" }],
+        comparisons: [
+          { pair: "السائح vs زائر النزهة", diff: "السائح يقيم من 24 ساعة إلى سنة (مبيت)؛ زائر النزهة أقل من 24 ساعة دون مبيت." },
+          { pair: "السياحة vs الهجرة", diff: "السياحة انتقال مؤقت لغير العمل الدائم؛ الهجرة تغيير دائم لموطن الإقامة." },
+          { pair: "السياحة الداخلية vs الدولية", diff: "الداخلية داخل حدود الدولة دون جواز سفر؛ الدولية تتطلب عبور حدود وتأشيرات." },
+          { pair: "القدرة الاستيعابية البيئية vs الاجتماعية", diff: "البيئية أقصى ضغط يتحمله النظام الطبيعي؛ الاجتماعية حد تحمل السكان المحليين." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>السائح:</strong> انتقال مؤقت من 24 ساعة إلى سنة لغير العمل الدائم.</li><li><strong>زائر النزهة:</strong> أقل من 24 ساعة دون مبيت.</li></ul>`,
+          rules: `<ul><li>تُمنع الأنشطة المخلة بالبيئة داخل المحميات الطبيعية.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>المعيار</th><th>السائح (Tourist)</th><th>زائر النزهة (Excursionist)</th></tr></thead>
+              <tbody>
+                <tr><td>المدة والمبيت</td><td>24 ساعة إلى سنة (مبيت ليلة أو أكثر)</td><td>أقل من 24 ساعة (بدون مبيت مثل الكروز اليومي)</td></tr>
+                <tr><td>الإنفاق النموذجي</td><td>إقامة + طعام + انتقالات + أنشطة</td><td>انتقالات ووجبات وأنشطة نهارية فقط</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>المعيار</th><th>السياحة</th><th>الهجرة</th></tr></thead>
+              <tbody>
+                <tr><td>الاستمرارية</td><td>مؤقتة ومحددة المدة</td><td>دائمة وتغيير الموطن الأصلي</td></tr>
+                <tr><td>الهدف الرئيسي</td><td>ترفيه، علاج، مؤتمرات، ثقافة</td><td>العمل الدائم أو الاستقرار الأسري</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">أخطر ما يهدد النشاط السياحي هو غياب الأمن والاستقرار.</div>`,
+          pages5: build5PagesRichHtml(
+            "السياحة والبيئة",
+            ["السياحة نشاط اقتصادي واجتماعي يعتمد على التنقل المؤقت.", "القدرة الاستيعابية تحمي المقصد من التدهور البيئي."],
+            [
+              { q: "طواقم الطائرات أثناء العمل تُعد سياحاً.", ans: "خطأ", note: "فئة مستبعدة" },
+              { q: "زائر النزهة لا يبيت ليلة في المقصد.", ans: "صح", note: "أقل من 24 ساعة" }
+            ],
+            [
+              { q: "الحد الأدنى لإقامة السائح:", opts: ["24 ساعة", "ساعتان", "أسبوع"], ans: "24 ساعة" },
+              { q: "أخطر تهديد للسياحة:", opts: ["غياب الأمن", "تعدد اللغات", "تنوع الفنادق"], ans: "غياب الأمن" }
+            ],
+            [
+              { q: "لماذا تُراقب الموسمية السياحية؟", a: "لتوزيع الضغط على المرافق وتنويع البرامج خارج الذروة." }
+            ],
+            ["المحميات تحفظ التنوع البيولوجي.", "النقل الجوي يربط الأسواق البعيدة."],
+            [
+              { pair: "السائح vs زائر النزهة", diff: "السائح يقيم من 24 ساعة إلى سنة (مبيت)؛ زائر النزهة أقل من 24 ساعة دون مبيت." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "esp",
+        title: "ملخص اللغة الإنجليزية (ESP) VIP",
+        pages: "5 صفحات",
+        icon: "🇬🇧",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، الحجز، والشكاوى.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "Check-in", lbl: "الدخول" }, { val: "No-show", lbl: "عدم الحضور" }],
+        comparisons: [
+          { pair: "No-show vs Walk-in", diff: "No-show حجز مؤكد لم يحضر صاحبه؛ Walk-in ضيف يصل بدون حجز مسبق." },
+          { pair: "Set menu vs À la carte", diff: "Set menu قائمة ثابتة بسعر موحد؛ À la carte اختيار كل صنف على حدة." },
+          { pair: "Check-in vs Check-out", diff: "Check-in تسجيل الدخول واستلام الغرفة؛ Check-out المغادرة وتصفية الحساب." },
+          { pair: "Present Simple vs Past Simple", diff: "Present Simple للروتين والمواعيد الثابتة؛ Past Simple لوقائع انتهت في الماضي." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>Complimentary:</strong> خدمة مجانية رسمية.</li><li><strong>À la carte:</strong> طلب الأصناف بشكل منفصل.</li></ul>`,
+          rules: `<ul><li>at مع الساعات، on مع الأيام، in مع الشهور والسنوات.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>المصطلح</th><th>المعنى العملي</th><th>مثال استخدام</th></tr></thead>
+              <tbody>
+                <tr><td>Check-in / Check-out</td><td>الدخول واستلام المفتاح / المغادرة والدفع</td><td>Check-in is at 3:00 PM.</td></tr>
+                <tr><td>No-show / Walk-in</td><td>عدم حضور حجز مؤكد / ضيف بدون حجز</td><td>We held the room for a no-show.</td></tr>
+                <tr><td>Set menu / À la carte</td><td>قائمة ثابتة / أصناف منفصلة بالتسعير</td><td>À la carte allows custom orders.</td></tr>
+                <tr><td>Complimentary / Deposit</td><td>مجاني رسمياً / عربون أو تأمين مسترد</td><td>Breakfast is complimentary.</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">لا يُخلط بين No-show (عدم حضور حجز مؤكد) و Walk-in (ضيف بدون حجز).</div>`,
+          pages5: build5PagesRichHtml(
+            "اللغة الإنجليزية (ESP)",
+            ["مصطلحات الاستقبال تشمل Reservation و Boarding pass و Upgrade.", "معالجة الشكاوى تبدأ بالاستماع والاعتذار الرسمي."],
+            [
+              { q: "نستخدم حرف الجر at قبل الساعات المحددة.", ans: "صح", note: "at 3:00 PM" },
+              { q: "Complimentary تعني مدفوع الثمن.", ans: "خطأ", note: "مجاني رسمياً" }
+            ],
+            [
+              { q: "حرف الجر المناسب مع أيام الأسبوع:", opts: ["on", "in", "at"], ans: "on" },
+              { q: "مصطلح تسجيل المغادرة:", opts: ["Check-out", "Check-in", "Deposit"], ans: "Check-out" }
+            ],
+            [
+              { q: "كيف تتعامل مع شكوى تأخر الغرفة؟", a: "اعتذار فوري، تقديم بديل أو تحديث وقت الجهوزية، ومتابعة رضا الضيف." }
+            ],
+            ["المضارع البسيط للروتين والجداول.", "الماضي البسيط للأحداث المنتهية."],
+            [
+              { pair: "No-show vs Walk-in", diff: "No-show حجز مؤكد لم يحضر صاحبه؛ Walk-in ضيف يصل بدون حجز مسبق." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "italian",
+        title: "ملخص اللغة الإيطالية VIP",
+        pages: "5 صفحات",
+        icon: "🇮🇹",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، الأفعال، والتغليب.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "Essere", lbl: "يكون" }, { val: "Avere", lbl: "يملك" }],
+        comparisons: [
+          { pair: "Essere vs Avere", diff: "Essere للكينونة والصفات والجنسيات؛ Avere للتملك والعمر والجوع والعطش." },
+          { pair: "الجمع المذكر (-o/-i) vs المؤنث (-a/-e)", diff: "المفرد المذكر ينتهي بـ -o وجمعه -i؛ المفرد المؤنث ينتهي بـ -a وجمعه -e." },
+          { pair: "مفرد vs جمع بالتغليب", diff: "وجود عنصر مذكر واحد مع مجموعة إناث يجعل الجمع مذكراً (ragazzi)." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>Essere:</strong> فعل الكينونة.</li><li><strong>Avere:</strong> فعل التملك والتعبيرات الجسدية.</li></ul>`,
+          rules: `<ul><li>التغليب: وجود مذكر مع مؤنث يغلب صيغة الجمع المذكر.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>الضمير</th><th>Essere (يكون)</th><th>Avere (يملك)</th></tr></thead>
+              <tbody>
+                <tr><td>io / tu</td><td>sono / sei</td><td>ho / hai</td></tr>
+                <tr><td>lui / lei / Lei</td><td>è</td><td>ha</td></tr>
+                <tr><td>noi / voi / loro</td><td>siamo / siete / sono</td><td>abbiamo / avete / hanno</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>النوع</th><th>مفرد</th><th>جمع</th><th>مثال</th></tr></thead>
+              <tbody>
+                <tr><td>مذكر</td><td>-o</td><td>-i</td><td>ragazzo → ragazzi</td></tr>
+                <tr><td>مؤنث</td><td>-a</td><td>-e</td><td>camera → camere</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">التعبير عن الجوع والعطش في الإيطالية يستخدم Avere وليس Essere.</div>`,
+          pages5: build5PagesRichHtml(
+            "اللغة الإيطالية",
+            ["أيام الأسبوع تبدأ بـ Lunedì وتنتهي بـ Domenica.", "قاعدة التغليب تمنح الأولوية للجمع المذكر عند الاختلاط."],
+            [
+              { q: "تصريف Essere مع noi هو siamo.", ans: "صح", note: "مضارع إخباري" },
+              { q: "Sabato تعني يوم الاثنين.", ans: "خطأ", note: "السبت" }
+            ],
+            [
+              { q: "تصريف Avere مع lui/lei:", opts: ["ha", "sono", "sei"], ans: "ha" }
+            ],
+            [
+              { q: "متى نستخدم Avere بدلاً من Essere؟", a: "في الملكية والتعبيرات مثل Ho fame (أنا جائع) و Ho sete (أنا عطشان)." }
+            ],
+            ["مراجعة النهايات الاسمية للجمع.", "تدريب على عبارات الاستقبال."],
+            [
+              { pair: "Essere vs Avere", diff: "Essere للكينونة والصفات والجنسيات؛ Avere للتملك والعمر والجوع والعطش." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "french",
+        title: "ملخص اللغة الفرنسية VIP",
+        pages: "5 صفحات",
+        icon: "🇫🇷",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، الفاتورة، والبقشيش.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "vous", lbl: "رسمي" }, { val: "l'addition", lbl: "الفاتورة" }],
+        comparisons: [
+          { pair: "tu vs vous", diff: "tu للمخاطبة الودية غير الرسمية؛ vous للاحترام الرسمي أو الجمع." },
+          { pair: "l'addition vs le pourboire", diff: "l'addition هي الفاتورة؛ le pourboire هو البقشيش." },
+          { pair: "être vs avoir", diff: "être للصفات والهوية والمكان؛ avoir للعمر والملكية وبعض التعبيرات." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>l'addition:</strong> الفاتورة.</li><li><strong>le pourboire:</strong> البقشيش.</li></ul>`,
+          rules: `<ul><li>استخدام vous لمخاطبة الضيف بصيغة احترام رسمية.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>التعبير</th><th>النوع/الاستخدام</th><th>المعنى</th></tr></thead>
+              <tbody>
+                <tr><td>l'addition</td><td>اسم (مذكر/مُعرّف بـ l')</td><td>فاتورة الحساب</td></tr>
+                <tr><td>le pourboire</td><td>اسم مذكر</td><td>البقشيش / إكرامية الخدمة</td></tr>
+                <tr><td>la chambre / la réservation</td><td>اسم مؤنث</td><td>الغرفة / الحجز</td></tr>
+                <tr><td>tu / vous</td><td>ضمائر مخاطبة</td><td>غير رسمي / رسمي أو جمع</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">la chambre مؤنثة، و l'addition تعني الفاتورة.</div>`,
+          pages5: build5PagesRichHtml(
+            "اللغة الفرنسية",
+            ["التحيات الرسمية تشمل Bonjour و Bonsoir.", "مصطلحات الفندق تشمل passeport و réservation و départ."],
+            [
+              { q: "l'addition تعني البقشيش.", ans: "خطأ", note: "الفاتورة" },
+              { q: "la chambre كلمة مؤنثة.", ans: "صح", note: "تأخذ la" }
+            ],
+            [
+              { q: "صيغة الاحترام الرسمية:", opts: ["vous", "tu", "moi"], ans: "vous" }
+            ],
+            [
+              { q: "ما معنى Je vous en prie؟", a: "عبارة مهذبة تعني العفو / لا شكر على واجب." }
+            ],
+            ["حفظ الأفعال الخمسة الأساسية.", "التدريب على طلب الحساب."],
+            [
+              { pair: "tu vs vous", diff: "tu للمخاطبة الودية غير الرسمية؛ vous للاحترام الرسمي أو الجمع." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "german",
+        title: "ملخص اللغة الألمانية (Deutsch A1) VIP",
+        pages: "5 صفحات",
+        icon: "🇩🇪",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، الأدوات، والتصريف.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "A1", lbl: "المستوى" }, { val: "der/die/das", lbl: "الأدوات" }],
+        comparisons: [
+          { pair: "sein vs haben", diff: "sein للتعريف والحالة (bin, bist, ist, seid)؛ haben للتملك (habe, hast, hat)." },
+          { pair: "der vs die vs das", diff: "der للمذكر، die للمؤنث والجمع، das للمحايد في حالة الرفع (Nominativ)." },
+          { pair: "الأسماء vs الصفات/الألوان", diff: "الأسماء تبدأ بحرف كبير (Buch)؛ الصفات والألوان تبدأ بحرف صغير." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>الأسماء:</strong> تبدأ بحرف كبير دائماً.</li><li><strong>ihr:</strong> تأخذ seid مع فعل sein.</li></ul>`,
+          rules: `<ul><li>الأفعال الناقصة (Modalverben) تحدد معنى الجملة مع المصدر.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>الضمير</th><th>sein</th><th>haben</th><th>kommen</th></tr></thead>
+              <tbody>
+                <tr><td>ich / du</td><td>bin / bist</td><td>habe / hast</td><td>komme / kommst</td></tr>
+                <tr><td>er/sie/es / ihr</td><td>ist / seid</td><td>hat / habt</td><td>kommt / kommt</td></tr>
+                <tr><td>wir / sie-Sie</td><td>sind / sind</td><td>haben / haben</td><td>kommen / kommen</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>الأداة</th><th>النوع</th><th>مثال</th></tr></thead>
+              <tbody>
+                <tr><td>der / die / das</td><td>مذكر / مؤنث / محايد</td><td>Mann / Frau / Buch</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">تصريف sein مع ihr هو seid وليس sind.</div>`,
+          pages5: build5PagesRichHtml(
+            "اللغة الألمانية (Deutsch A1)",
+            ["جميع الأسماء في الألمانية تبدأ بحرف كبير.", "الأرقام المركبة تجمع الآحاد ثم und ثم العشرات."],
+            [
+              { q: "تصريف sein مع ihr هو seid.", ans: "صح", note: "قاعدة ثابتة" },
+              { q: "الألوان تُكتب بحرف كبير في الألمانية.", ans: "خطأ", note: "تُكتب بحرف صغير" }
+            ],
+            [
+              { q: "أداة التعريف للمحايد:", opts: ["das", "der", "die"], ans: "das" }
+            ],
+            [
+              { q: "ما وظيفة Modalverben؟", a: "إضافة معنى القدرة أو الإلزام أو الرغبة مثل kann و muss و möchte." }
+            ],
+            ["مراجعة نطق ß والحروف المركبة.", "جمل الحجز اليومية."],
+            [
+              { pair: "sein vs haben", diff: "sein للتعريف والحالة؛ haben للتملك." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "history",
+        title: "ملخص تاريخ مصر القديمة VIP",
+        pages: "5 صفحات",
+        icon: "🏛️",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، العصور، والقوائم الملكية.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "30 أسرة", lbl: "مانيتون" }, { val: "قادش", lbl: "السلام" }],
+        comparisons: [
+          { pair: "الدولة القديمة vs الحديثة", diff: "القديمة اشتهرت بالأهرامات وانتهت بثورة اجتماعية؛ الحديثة توسعت إمبراطورياً ودفنت ملوكها في وادي الملوك." },
+          { pair: "الدولة الوسطى vs الحديثة", diff: "الوسطى العصر الذهبي للأدب وتقوية المركز؛ الحديثة عصر الإمبراطورية والمعاهدات الكبرى." },
+          { pair: "حجر باليرمو vs قائمة أبيدوس", diff: "باليرمو أقدم قائمة ملكية؛ أبيدوس تضم 76 ملكاً؛ الكرنك تضم 61 اسم ملك." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>حجر باليرمو:</strong> أقدم قائمة ملكية.</li><li><strong>صلاية نعرمر:</strong> توحيد القطرين.</li></ul>`,
+          rules: `<ul><li>مقابر ملوك الدولة الحديثة تركزت في وادي الملوك.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>العصر</th><th>أبرز الملوك</th><th>السمة / المقابر</th></tr></thead>
+              <tbody>
+                <tr><td>الدولة القديمة</td><td>زوسر، سنفرو، خوفو</td><td>الأهرامات (تنتهي بثورة اجتماعية)</td></tr>
+                <tr><td>الدولة الوسطى</td><td>أمنمحات الأول، سنوسرت الثالث</td><td>العصر الذهبي للأدب وتقوية المركز</td></tr>
+                <tr><td>الدولة الحديثة</td><td>أحمس، تحتمس الثالث، رمسيس الثاني</td><td>الإمبراطورية ودفن الملوك في وادي الملوك</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>المصدر التاريخي</th><th>أهميته</th></tr></thead>
+              <tbody>
+                <tr><td>حجر باليرمو</td><td>أقدم قائمة ملكية</td></tr>
+                <tr><td>صلاية نعرمر</td><td>توثيق توحيد القطرين من حجر الأردواز</td></tr>
+                <tr><td>معاهدة قادش</td><td>أقدم معاهدة سلام موثقة في التاريخ</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">معاهدة قادش تُعد من أقدم معاهدات السلام الموثقة.</div>`,
+          pages5: build5PagesRichHtml(
+            "تاريخ مصر القديمة",
+            ["اختراع الكتابة يمثل الحد الفاصل للتاريخ.", "منف عاصمة التوحيد ومعبودها بتاح."],
+            [
+              { q: "حجر باليرمو من أقدم القوائم الملكية.", ans: "صح", note: "مصدر تاريخي" },
+              { q: "مقابر ملوك الدولة الحديثة كانت أهرامات.", ans: "خطأ", note: "وادي الملوك" }
+            ],
+            [
+              { q: "صاحب أقدم معاهدة سلام (قادش):", opts: ["رمسيس الثاني", "خوفو", "زوسر"], ans: "رمسيس الثاني" }
+            ],
+            [
+              { q: "ما أهمية صلاية نعرمر؟", a: "توثيق توحيد مصر العليا والسفلى في لوحة أردوازية." }
+            ],
+            ["مراجعة تقسيم مانيتون (30 أسرة).", "الربط بين العصور والآثار."],
+            [
+              { pair: "الدولة القديمة vs الحديثة", diff: "القديمة اشتهرت بالأهرامات وانتهت بثورة اجتماعية؛ الحديثة توسعت إمبراطورياً ودفنت ملوكها في وادي الملوك." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "management",
+        title: "ملخص مبادئ الإدارة VIP",
+        pages: "5 صفحات",
+        icon: "📊",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، SWOT، والرقابة.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "SWOT", lbl: "التحليل" }, { val: "4 وظائف", lbl: "الإدارة" }],
+        comparisons: [
+          { pair: "الكفاءة vs الفاعلية", diff: "الكفاءة = الاستخدام الأمثل للموارد وأقل تكلفة؛ الفاعلية = تحقيق الأهداف المطلوبة." },
+          { pair: "السياسات vs الإجراءات", diff: "السياسات خطوط إرشادية عامة؛ الإجراءات خطوات تنفيذية تفصيلية." },
+          { pair: "العوامل الداخلية vs الخارجية (SWOT)", diff: "الداخلية: نقاط القوة والضعف؛ الخارجية: الفرص والتهديدات." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>الكفاءة:</strong> حسن استخدام الموارد.</li><li><strong>الفاعلية:</strong> تحقيق الأهداف.</li></ul>`,
+          rules: `<ul><li>تحليل SWOT يجمع بين العوامل الداخلية والخارجية.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>وجه المقارنة</th><th>الكفاءة (Efficiency)</th><th>الفاعلية (Effectiveness)</th></tr></thead>
+              <tbody>
+                <tr><td>التركيز</td><td>المدخلات وأقل تكلفة وموارد</td><td>المخرجات وتحقيق الأهداف المطلوبة</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>المستوى الإداري</th><th>نوع الخطة</th><th>المدى الزمني</th></tr></thead>
+              <tbody>
+                <tr><td>العليا / الوسطى / الدنيا</td><td>استراتيجية / تكتيكية / تشغيلية</td><td>طويل / متوسط / قصير الأجل</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">الإجراءات أكثر تحديداً وتفصيلاً من السياسات العامة.</div>`,
+          pages5: build5PagesRichHtml(
+            "مبادئ الإدارة",
+            ["الإدارة علم وفن لتنسيق الموارد البشرية والمادية.", "الوظائف الأربع: التخطيط، التنظيم، التوجيه، الرقابة."],
+            [
+              { q: "الرقابة هي آخر الوظائف الإدارية.", ans: "صح", note: "تلي التوجيه" },
+              { q: "نقاط القوة والضعف عوامل خارجية.", ans: "خطأ", note: "عوامل داخلية" }
+            ],
+            [
+              { q: "أداة تحليل البيئة الداخلية والخارجية:", opts: ["SWOT", "GNP", "PPC"], ans: "SWOT" }
+            ],
+            [
+              { q: "اذكر خطوات الرقابة الأساسية.", a: "تحديد المعايير، قياس الأداء الفعلي، المقارنة، واتخاذ الإجراء التصحيحي." }
+            ],
+            ["الربط بين المستويات الإدارية والخطط.", "أهمية تفويض السلطة."],
+            [
+              { pair: "الكفاءة vs الفاعلية", diff: "الكفاءة = الاستخدام الأمثل للموارد وأقل تكلفة؛ الفاعلية = تحقيق الأهداف المطلوبة." }
+            ]
+          ),
+          bank: ""
+        }
+      },
+      {
+        id: "economics",
+        title: "ملخص مبادئ الاقتصاد VIP",
+        pages: "5 صفحات",
+        icon: "📈",
+        desc: "5 صفحات شاملة: صح وخطأ، اختيارات، سؤال وإجابة، قارن، GNP، والمرونة.",
+        stats: [{ val: "5 صفحات", lbl: "المنهج" }, { val: "GNP", lbl: "القومي" }, { val: "Ed < 1", lbl: "غير مرن" }],
+        comparisons: [
+          { pair: "الاقتصاد الجزئي vs الكلي", diff: "الجزئي يدرس الوحدات الفردية (سعر/سوق)؛ الكلي يدرس المتغيرات الكلية (GDP/التضخم/البطالة)." },
+          { pair: "GDP vs GNP", diff: "GDP الناتج داخل الحدود الجغرافية؛ GNP يضيف صافي الدخل من الخارج." },
+          { pair: "السلع البديلة vs المكملة", diff: "البديلة مرونة تقاطعية موجبة (شاي/قهوة)؛ المكملة سالبة (سيارة/وقود)." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>المشكلة الاقتصادية:</strong> الندرة النسبية + الحاجة إلى الاختيار.</li><li><strong>قانون GNP:</strong> الناتج المحلي الإجمالي (GDP) + صافي الدخل من الخارج.</li></ul>`,
+          rules: `<ul><li><strong>منحنى PPC:</strong> نقطة عليه = كفاءة تامة، داخله = بطالة/عدم كفاءة.</li><li><strong>مسائل سريعة:</strong> TR = السعر × الكمية | MC = التغير في التكلفة ÷ التغير في الكمية.</li></ul>`,
+          tables: `
+            <table>
+              <thead><tr><th>وجه المقارنة</th><th>الاقتصاد الجزئي (Micro)</th><th>الاقتصاد الكلي (Macro)</th></tr></thead>
+              <tbody>
+                <tr><td>نطاق الدراسة</td><td>الوحدات الفردية (مستهلك، منشأة، سوق)</td><td>المتغيرات الكلية (GDP، التضخم، البطالة)</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th>عنصر الإنتاج</th><th>العائد</th><th>المرونة (Exy)</th><th>العلاقة</th></tr></thead>
+              <tbody>
+                <tr><td>الأرض / العمل / رأس المال / التنظيم</td><td>الريع / الأجور / الفائدة / الربح</td><td>موجبة / سالبة / صفر</td><td>بديلة / مكملة / لا علاقة</td></tr>
+              </tbody>
+            </table>
+          `,
+          traps: `<div class="callout-trap">العلاقة بين السعر والكمية المعروضة طردية، ورأس المال لا يشمل النقود الاستهلاكية.</div>`,
+          pages5: build5PagesRichHtml(
+            "مبادئ الاقتصاد",
+            ["المشكلة الاقتصادية نابعة من الندرة النسبية.", "عوائد الإنتاج: الريع، الأجور، الفائدة، الربح."],
+            [
+              { q: "العلاقة بين السعر والكمية المعروضة طردية.", ans: "صح", note: "قانون العرض" },
+              { q: "النقود الاستهلاكية تُعد رأس مال إنتاجي.", ans: "خطأ", note: "ليست رأس مال" }
+            ],
+            [
+              { q: "عائد عنصر الأرض:", opts: ["الريع", "الأجر", "الربح"], ans: "الريع" }
+            ],
+            [
+              { q: "ماذا تعني نقطة داخل منحنى PPC؟", a: "عدم كفاءة في استخدام الموارد أو وجود بطالة." }
+            ],
+            ["قوانين TR و MC.", "السلع البديلة والمكملة."],
+            [
+              { pair: "GDP vs GNP", diff: "GDP الناتج داخل الحدود الجغرافية؛ GNP يضيف صافي الدخل من الخارج." }
+            ]
+          ),
+          bank: ""
+        }
+      }
+    ];
+
+    function build60UniqueQuestions(subjectName, pdfTitle, items) {
+      const target = 60;
+      const questions = [];
+      const seenQuestions = new Set();
+      const seenAnswers = new Set();
+      const seenPairings = new Set();
+
+      const normalizeKey = (txt) =>
+        String(txt || "")
+          .toLowerCase()
+          .replace(/[\u064B-\u065F\u0670]/g, "")
+          .replace(/[.,!?؟،؛:()\[\]«»"']/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const pushUnique = (qObj, topicKey = "", answerKey = "") => {
+        if (questions.length >= target) return;
+        const qKey = `${qObj.type}|${normalizeKey(qObj.q)}`;
+        if (seenQuestions.has(qKey)) return;
+
+        // منع 100% لتكرار نفس الفكرة (الموضوع + النوع)
+        const pairKey = topicKey ? `${qObj.type}|${normalizeKey(topicKey)}` : "";
+        if (pairKey && seenPairings.has(pairKey)) return;
+
+        // منع تكرار نفس الإجابة الصحيحة في الاختيارات المتتالية
+        const aKey = answerKey ? `${qObj.type}|${normalizeKey(answerKey)}` : "";
+        if (qObj.type === "mcq" && aKey && seenAnswers.has(aKey)) return;
+
+        seenQuestions.add(qKey);
+        if (pairKey) seenPairings.add(pairKey);
+        if (aKey) seenAnswers.add(aKey);
+        questions.push(qObj);
+      };
+
+      // إزالة العناصر المكررة في المدخلات أولاً
+      const uniqueItems = [];
+      const seenInputTopics = new Set();
+      (items || []).forEach((it) => {
+        const t = normalizeKey(it && it.topic);
+        const a = normalizeKey(it && it.a);
+        if (!t || !a || seenInputTopics.has(t)) return;
+        seenInputTopics.add(t);
+        uniqueItems.push(it);
+      });
+
+      const allAnswers = uniqueItems.map((it) => it.a);
+
+      // 1) أسئلة اختيارات (MCQ) فريدة لكل عنصر بدون تكرار إجابة أو فكرة
+      uniqueItems.forEach((it, i) => {
+        const pool = allAnswers.filter((_, idx) => idx !== i);
+        const d1 = pool[i % Math.max(pool.length, 1)] || "خيار غير وارد";
+        const d2 = pool[(i + 2) % Math.max(pool.length, 1)] || "لا شيء مما سبق";
+        const uniqueOpts = Array.from(new Set([it.a, d1, d2]));
+        if (uniqueOpts.length < 3) return;
+        const opts = uniqueOpts.slice(0, 3);
+        const pos = i % 3;
+        [opts[0], opts[pos]] = [opts[pos], opts[0]];
+
+        pushUnique(
+          {
+            type: "mcq",
+            q: `ما المقصود بـ «${it.topic}» في ${subjectName}؟`,
+            options: opts,
+            answer: pos,
+            explanation: it.a
+          },
+          it.topic,
+          it.a
+        );
+      });
+
+      // 2) أسئلة صح وخطأ (TF) فريدة لكل عنصر
+      uniqueItems.forEach((it, i) => {
+        const isTrue = i % 2 === 0;
+        const pool = allAnswers.filter((_, idx) => idx !== i);
+        const wrongText = pool[(i + 1) % Math.max(pool.length, 1)] || "تعريف مغاير";
+        pushUnique(
+          {
+            type: "tf",
+            q: isTrue
+              ? `يُعرّف «${it.topic}» بأنه: ${it.a}.`
+              : `يُقصد بـ «${it.topic}» في المنهج أنه: ${wrongText}.`,
+            options: ["صح", "خطأ"],
+            answer: isTrue ? 0 : 1,
+            explanation: isTrue ? `صح: ${it.a}` : `خطأ: الصحيح هو ${it.a}`
+          },
+          it.topic,
+          isTrue ? "صح" : "خطأ"
+        );
+      });
+
+      // 3) أسئلة مقالية (Essay) فريدة لكل عنصر
+      uniqueItems.forEach((it) => {
+        pushUnique(
+          {
+            type: "essay",
+            q: `وضّح المفهوم الأساسي لـ «${it.topic}» داخل ${pdfTitle}.`,
+            modelAnswer: it.a,
+            explanation: `راجع ${pdfTitle}`
+          },
+          it.topic,
+          it.a
+        );
+      });
+
+      // 4) زوايا غير مكررة فقط (عكس الارتباط / مثال تطبيقي) بدون إعادة نفس السؤال
+      uniqueItems.forEach((it, i) => {
+        if (questions.length >= target) return;
+        const nextTopic = uniqueItems[(i + 1) % uniqueItems.length]?.topic;
+        if (nextTopic && nextTopic !== it.topic) {
+          const opts = Array.from(new Set([it.topic, nextTopic, "لا ينطبق"]));
+          if (opts.length === 3) {
+            pushUnique(
+              {
+                type: "mcq",
+                q: `أي مصطلح يرتبط بـ «${it.a}»؟`,
+                options: opts,
+                answer: 0,
+                explanation: `${it.topic} ← ${it.a}`
+              },
+              `link-${it.topic}`,
+              it.topic
+            );
+          }
+        }
+        pushUnique(
+          {
+            type: "essay",
+            q: `اذكر مثالاً تطبيقياً يوضح «${it.topic}» في مجال الضيافة.`,
+            modelAnswer: it.a,
+            explanation: `تطبيق مباشر على ${it.topic}`
+          },
+          `app-${it.topic}`,
+          it.a
+        );
+      });
+
+      return questions.slice(0, target);
+    }
+
+    const BANK = {
+      etiquette: {
+        name: "الإتيكيت والبروتوكول",
+        questions: build60UniqueQuestions("الإتيكيت والبروتوكول", "ملخص الإتيكيت", [
+          { topic: "الإتيكيت", a: "فن السلوك المهذب والعرفي الذي ينظم تصرف الفرد" },
+          { topic: "البروتوكول", a: "قواعد رسمية مكتوبة وملزمة للمراسم والدبلوماسية" },
+          { topic: "زرياب", a: "مبتكر الذوق العام وتنظيم الوجبات الثلاثية" },
+          { topic: "نموذج جرونروس", a: "الجودة التقنية والجودة الوظيفية للخدمة" },
+          { topic: "قاعدة 10/5", a: "ابتسامة عند 10 خطوات وتحية لفظية عند 5 خطوات" },
+          { topic: "المنديل بعد الطعام", a: "يوضع على يسار الطبق دون طيّه بإحكام" },
+          { topic: "الرد على الهاتف", a: "قبل الرنة الثالثة بنبرة مهذبة" },
+          { topic: "بطاقة الاسم", a: "تُثبت على الجانب الأيسر للوضوح" },
+          { topic: "لحظة الحقيقة", a: "نقطة التماس المباشرة التي تحدد انطباع النزيل" },
+          { topic: "المسافة المهنية", a: "أكثر من 120 سم في التعامل الرسمي" },
+          { topic: "الإتيكيت الرقمي", a: "عنوان واضح وتوقيع كامل والرد خلال 24-48 ساعة" },
+          { topic: "نسبة المظهر الأولي", a: "55% من حكم الانطباع الأول" }
+        ])
+      },
+      tourism: {
+        name: "السياحة والبيئة",
+        questions: build60UniqueQuestions("السياحة والبيئة", "ملخص السياحة", [
+          { topic: "السائح", a: "مسافر يقيم من 24 ساعة إلى سنة لغير العمل الدائم" },
+          { topic: "زائر النزهة", a: "زائر يومي أقل من 24 ساعة دون مبيت" },
+          { topic: "القدرة الاستيعابية", a: "الحد الأقصى للزوار دون الإضرار بالبيئة" },
+          { topic: "المحميات الطبيعية", a: "مناطق محمية تمثل نحو 5% من اليابسة" },
+          { topic: "الموسمية السياحية", a: "تذبذب الطلب السياحي خلال شهور السنة" },
+          { topic: "الأمن السياحي", a: "أخطر العوامل المؤثرة على استقرار المقاصد" },
+          { topic: "السياحة الدولية", a: "انتقال يتطلب عبور الحدود وتأشيرات الدخول" },
+          { topic: "الهجرة", a: "انتقال دائم لتغيير الموطن الأصلي" }
+        ])
+      },
+      esp: {
+        name: "اللغة الإنجليزية (ESP)",
+        questions: build60UniqueQuestions("اللغة الإنجليزية", "ملخص ESP", [
+          { topic: "Check-in", a: "إجراءات تسجيل وصول النزيل واستلام الغرفة" },
+          { topic: "Check-out", a: "إجراءات المغادرة وتصفية الحساب" },
+          { topic: "No-show", a: "حجز مؤكد لم يحضر صاحبه" },
+          { topic: "Complimentary", a: "خدمة مجانية مقدمة من الفندق" },
+          { topic: "À la carte", a: "قائمة طعام تُطلب فيها الأصناف بشكل منفصل" },
+          { topic: "Walk-in", a: "ضيف يصل إلى الفندق بدون حجز مسبق" },
+          { topic: "Set menu", a: "قائمة وجبات ثابتة بسعر موحد" },
+          { topic: "Boarding pass", a: "بطاقة صعود الطائرة للراكب" }
+        ])
+      },
+      italian: {
+        name: "اللغة الإيطالية",
+        questions: build60UniqueQuestions("اللغة الإيطالية", "ملخص الإيطالية", [
+          { topic: "Essere", a: "فعل الكينونة (sono, sei, è, siamo, siete, sono)" },
+          { topic: "Avere", a: "فعل التملك (ho, hai, ha, abbiamo, avete, hanno)" },
+          { topic: "قاعدة التغليب", a: "جمع المذكر يغلب عند وجود مذكر مع مؤنث" },
+          { topic: "Sabato", a: "يوم السبت في اللغة الإيطالية" },
+          { topic: "Lunedì", a: "أول أيام الأسبوع (الإثنين)" },
+          { topic: "Ho fame", a: "تعبير يفيد الشعور بالجوع باستخدام Avere" }
+        ])
+      },
+      french: {
+        name: "اللغة الفرنسية",
+        questions: build60UniqueQuestions("اللغة الفرنسية", "ملخص الفرنسية", [
+          { topic: "l'addition", a: "فاتورة الحساب في المطعم أو الفندق" },
+          { topic: "le pourboire", a: "البقشيش أو إكرامية الخدمة" },
+          { topic: "vous", a: "صيغة المخاطبة الرسمية أو الجمع" },
+          { topic: "la réservation", a: "حجز الغرفة أو الطاولة" },
+          { topic: "la chambre", a: "الغرفة الفندقية (اسم مؤنث)" },
+          { topic: "Je vous en prie", a: "عبارة مهذبة للرد على الشكر" }
+        ])
+      },
+      german: {
+        name: "اللغة الألمانية (Deutsch A1)",
+        questions: build60UniqueQuestions("اللغة الألمانية", "ملخص الألمانية", [
+          { topic: "der / die / das", a: "أدوات التعريف للمذكر والمؤنث والمحايد" },
+          { topic: "sein مع ihr", a: "seid" },
+          { topic: "كتابة الأسماء", a: "تبدأ بحرف كبير في الألمانية" },
+          { topic: "Modalverben", a: "أفعال الكيفية مثل kann و muss و möchte" },
+          { topic: "الألوان في الألمانية", a: "تُكتب بحرف صغير" },
+          { topic: "Gute Nacht", a: "تحية المساء عند النوم بدون حرف n" }
+        ])
+      },
+      history: {
+        name: "تاريخ مصر القديمة",
+        questions: build60UniqueQuestions("تاريخ مصر القديمة", "ملخص التاريخ", [
+          { topic: "حجر باليرمو", a: "أقدم قائمة ملكية مصرية قديمة" },
+          { topic: "صلاية نعرمر", a: "لوحة توحيد القطرين من حجر الأردواز" },
+          { topic: "معاهدة قادش", a: "أقدم معاهدة سلام موثقة في التاريخ" },
+          { topic: "وادي الملوك", a: "مقابر ملوك الدولة الحديثة" },
+          { topic: "منف", a: "عاصمة التوحيد ومعبودها بتاح" },
+          { topic: "مانيتون", a: "قسّم تاريخ مصر القديمة إلى 30 أسرة" }
+        ])
+      },
+      management: {
+        name: "مبادئ الإدارة",
+        questions: build60UniqueQuestions("مبادئ الإدارة", "ملخص الإدارة", [
+          { topic: "الكفاءة", a: "تحقيق أقصى مخرجات بأقل مدخلات وتكلفة" },
+          { topic: "الفاعلية", a: "مدى تحقيق الأهداف المحددة بدقة" },
+          { topic: "تحليل SWOT", a: "نقاط القوة والضعف والفرص والتهديدات" },
+          { topic: "الرقابة", a: "قياس الأداء ومقارنته بالمعايير وتصحيح الانحراف" },
+          { topic: "السياسات", a: "خطوط إرشادية عامة لاتخاذ القرار" },
+          { topic: "الإجراءات", a: "خطوات تنفيذية تفصيلية أكثر تحديداً من السياسات" }
+        ])
+      },
+      economics: {
+        name: "مبادئ الاقتصاد",
+        questions: build60UniqueQuestions("مبادئ الاقتصاد", "ملخص الاقتصاد", [
+          { topic: "المشكلة الاقتصادية", a: "ندرة الموارد مقابل تعدد الحاجات الإنسانية" },
+          { topic: "GNP", a: "الناتج القومي الإجمالي (GDP + صافي الدخل من الخارج)" },
+          { topic: "منحنى PPC", a: "حدود إمكانات الإنتاج وكفاءة استخدام الموارد" },
+          { topic: "الريع", a: "عائد عنصر الإنتاج الأرض" },
+          { topic: "قانون العرض", a: "علاقة طردية بين السعر والكمية المعروضة" },
+          { topic: "السلع البديلة", a: "سلع ذات مرونة تقاطعية موجبة" }
+        ])
+      }
+    };
+
+    const loginScreen = document.getElementById("loginScreen");
+    const mainApp = document.getElementById("mainApp");
+    const topBar = document.getElementById("topBar");
+    const sessionCodeBadge = document.getElementById("sessionCodeBadge");
+    const accessCodeInput = document.getElementById("accessCodeInput");
+    const authMessage = document.getElementById("authMessage");
+    const pdfCardsGrid = document.getElementById("pdfCardsGrid");
+    const subjectSelect = document.getElementById("subjectSelect");
+    const questionTypeFilter = document.getElementById("questionTypeFilter");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const resultBox = document.getElementById("resultBox");
+    const readerModal = document.getElementById("readerModal");
+
+    let completedSubjects = new Set(JSON.parse(localStorage.getItem("egoth_completed_subjects") || "[]"));
+    let currentExamKey = "etiquette";
+    let activeQuestionType = "all";
+    let userAnswers = {};
+    let essayAnswers = {};
+    let activeReaderId = "etiquette";
+    let activeReaderSection = "full";
+    let answersHidden = false;
+
+    function showAuthMsg(text, isError = true) {
+      authMessage.textContent = text;
+      authMessage.className = `mt-4 p-3 rounded-xl text-xs sm:text-sm font-bold text-center ${isError ? "bg-rose-500/15 text-rose-300 border border-rose-500/30" : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"}`;
+      authMessage.classList.remove("hidden");
+    }
+
+    function getDeviceId() {
+      let devId = localStorage.getItem("egoth_device_id");
+      if (!devId) {
+        devId = "DEV-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("egoth_device_id", devId);
+      }
+      return devId;
+    }
+
+    async function claimCodeOnRtdb(code) {
+      if (!/^(MOAZ-)?[A-Z0-9]{4,12}$/.test(code)) {
+        return { ok: false, message: "أدخل كوداً صالحاً مثل MOAZ-123456" };
+      }
+      const devId = getDeviceId();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const url = `${RTDB_URL}/codes/${encodeURIComponent(code)}.json`;
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error("offline");
+        const data = await res.json();
+
+        // إذا كان الكود غير موجود في قاعدة البيانات، نرفضه في الوضع الصارم أو نربطه بالجهاز الحالي
+        if (!data) {
+          const claimPayload = {
+            used: true,
+            deviceId: devId,
+            claimedAt: new Date().toISOString()
+          };
+          const putRes = await fetch(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(claimPayload)
+          });
+          if (!putRes.ok) throw new Error("claim_failed");
+          const localUsed = JSON.parse(localStorage.getItem("egoth_local_codes") || "{}");
+          localUsed[code] = devId;
+          localStorage.setItem("egoth_local_codes", JSON.stringify(localUsed));
+          return { ok: true };
+        }
+
+        // منع الاستخدام من جهاز آخر إذا كان الكود مستخدماً ومقفولاً
+        if (data.used === true && data.deviceId && data.deviceId !== devId) {
+          return { ok: false, message: "الكود مستخدم على جهاز آخر." };
+        }
+
+        // ربط الكود بالجهاز إذا لم يكن مربوطاً بعد
+        if (!data.deviceId) {
+          await fetch(url, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ used: true, deviceId: devId, claimedAt: new Date().toISOString() })
+          });
+        }
+
+        return { ok: true };
+      } catch (_) {
+        clearTimeout(timer);
+        // وضع المعاينة المحلي (Fallback) عند انقطاع الاتصال بـ Firebase
+        const localUsed = JSON.parse(localStorage.getItem("egoth_local_codes") || "{}");
+        if (localUsed[code] && localUsed[code] !== devId) {
+          return { ok: false, message: "الكود مستخدم مسبقاً على جهاز آخر." };
+        }
+        localUsed[code] = devId;
+        localStorage.setItem("egoth_local_codes", JSON.stringify(localUsed));
+        return { ok: true };
+      }
+    }
+
+    document.getElementById("fillDemoCodeBtn").addEventListener("click", () => {
+      accessCodeInput.value = "MOAZ-VIP001";
+      authMessage.classList.add("hidden");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      const code = accessCodeInput.value.trim().toUpperCase();
+      const res = await claimCodeOnRtdb(code);
+      btn.disabled = false;
+      if (!res.ok) return showAuthMsg(res.message);
+      sessionCodeBadge.textContent = `كود الجلسة: ${code}`;
+      loginScreen.classList.add("hidden");
+      topBar.classList.remove("hidden");
+      mainApp.classList.remove("hidden");
+      renderPdfCards();
+      renderSubjectOptions();
+      switchTab("pdfs");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      mainApp.classList.add("hidden");
+      topBar.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold gold-gradient text-[#070d19] shadow-md shadow-amber-500/15 cursor-pointer transition"
+          : "tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#0d1629] text-slate-200 border border-amber-500/25 hover:border-amber-400/60 cursor-pointer transition";
+      });
+      document.getElementById("pdfsTab").classList.toggle("hidden", tabName !== "pdfs");
+      document.getElementById("examsTab").classList.toggle("hidden", tabName !== "exams");
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+    function renderPdfCards() {
+      document.getElementById("completedCount").textContent = `${completedSubjects.size} / ${PDF_SUMMARIES.length}`;
+      pdfCardsGrid.innerHTML = PDF_SUMMARIES.map((p, idx) => {
+        const done = completedSubjects.has(p.id);
+        return `
+          <article class="glass rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-amber-400/70 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-11 h-11 rounded-xl bg-[#070d19] border border-amber-500/35 flex items-center justify-center text-xl">${p.icon}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">PDF • ${p.pages}</span>
+                </div>
+                ${done ? `<span class="text-[11px] font-bold text-emerald-300">✓ تم الحل</span>` : ""}
+              </div>
+              <h3 class="font-extrabold text-base text-amber-200 leading-snug mb-1.5">${idx + 1}. ${p.title}</h3>
+              <p class="text-xs text-slate-300/80 leading-relaxed mb-2">${p.desc}</p>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-800/80">
+              <button type="button" onclick="openReader('${p.id}')" class="w-full py-2.5 rounded-xl gold-gradient text-[#070d19] font-extrabold text-xs sm:text-sm hover:brightness-105 transition cursor-pointer">عرض الملخص (5 صفحات)</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="downloadOrPrintPdf('${p.id}')" class="py-2 rounded-xl text-center bg-[#070d19] hover:bg-slate-800 text-amber-200 text-xs font-bold border border-amber-500/30 transition cursor-pointer">طباعة / PDF</button>
+                <button type="button" onclick="startExam('${p.id}')" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold border border-sky-400/30 transition cursor-pointer">امتحان (60 سؤال)</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function buildBankHtml(itemId) {
+      const subj = BANK[itemId];
+      const summary = PDF_SUMMARIES.find(p => p.id === itemId);
+      if (!subj || !Array.isArray(subj.questions) || !subj.questions.length) return "";
+
+      const extraStudyQuestions = [];
+      const seenQuestions = new Set();
+      const seenAnswers = new Set();
+      const norm = (s) =>
+        String(s || "")
+          .toLowerCase()
+          .replace(/[\u064B-\u065F\u0670]/g, "")
+          .replace(/[.,!?؟،؛:()\[\]«»"']/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+
+      const pushExtra = (tag, q, ans) => {
+        const qKey = norm(q);
+        const aKey = norm(ans);
+        if (!qKey || !aKey) return;
+        if (seenQuestions.has(qKey) || seenAnswers.has(aKey)) return;
+        seenQuestions.add(qKey);
+        seenAnswers.add(aKey);
+        extraStudyQuestions.push({ tag, q, ans });
+      };
+
+      subj.questions.forEach((q) => {
+        if (q.type === "tf") {
+          pushExtra("صح / خطأ", q.q, `${q.options[q.answer]}${q.explanation ? ` — ${q.explanation}` : ""}`);
+        } else if (q.type === "mcq") {
+          pushExtra("اختيارات", `${q.q} (${q.options.join(" / ")})`, `${q.options[q.answer]}${q.explanation ? ` — ${q.explanation}` : ""}`);
+        } else {
+          pushExtra("سؤال وإجابة", q.q, q.modelAnswer);
+        }
+      });
+
+      if (summary && Array.isArray(summary.comparisons)) {
+        summary.comparisons.forEach((c) => pushExtra("قارن", c.pair, c.diff));
+      }
+
+      const studyBankHtml = extraStudyQuestions.map((item, i) => `
+        <div class="flash-card">
+          <div class="text-[11px] text-amber-300 font-bold mb-1">${item.tag}</div>
+          <strong>${i + 1}. ${item.q}</strong>
+          <div class="answer-chip">الإجابة: ${item.ans}</div>
+        </div>
+      `).join("");
+
+      return `<h4>أسئلة الملخص الإضافية (${extraStudyQuestions.length} سؤال فريد 100% بدون تكرار)</h4>${studyBankHtml}`;
+    }
+
+    function buildSectionHtml(item, sec) {
+      if (!item) return "";
+      const statsHtml = Array.isArray(item.stats)
+        ? `<div class="stat-grid">${item.stats.map(s => `<div class="stat-tile"><div class="stat-val">${s.val}</div><div class="stat-lbl">${s.lbl}</div></div>`).join("")}</div>`
+        : "";
+      const secs = item.sections || {};
+
+      if (sec === "full") {
+        const studyParts = [
+          statsHtml,
+          secs.pages5 ? `<h4>5 صفحات شاملة (صح وخطأ • اختيارات • سؤال وإجابة • قارن)</h4>${secs.pages5}` : "",
+          buildCompareOnlyHtml(item.comparisons),
+          secs.overview ? `<h4>نظرة سريعة وحفظ</h4>${secs.overview}` : "",
+          secs.rules ? `<h4>قواعد وقوانين للحفظ</h4>${secs.rules}` : "",
+          secs.tables ? `<h4>أهم جداول المقارنة</h4>${secs.tables}` : "",
+          secs.traps ? `<h4>فخاخ الامتحان</h4>${secs.traps}` : ""
+        ].filter(Boolean).join("");
+        const bankPart = buildBankHtml(item.id);
+        return `${studyParts}${bankPart ? `<details class="mt-4 rounded-2xl border border-amber-500/30 bg-[#070d19]/60 p-3" open><summary class="cursor-pointer font-extrabold text-sm text-amber-300">أسئلة الملخص الإضافية (صح وخطأ + اختيارات + سؤال وإجابة + قارن)</summary><div class="mt-2">${bankPart}</div></details>` : ""}`;
+      }
+
+      if (sec === "compare") return buildCompareOnlyHtml(item.comparisons);
+      let content = (sec === "overview" ? statsHtml : "") + (secs[sec] || "");
+      if (sec === "bank") content += buildBankHtml(item.id);
+      return content;
+    }
+
+    function renderReaderContent(item, query = "", sec = activeReaderSection) {
+      const bodyEl = document.getElementById("readerBody");
+      let html = buildSectionHtml(item, sec);
+      const q = query.trim();
+      if (q) {
+        html = html.replace(
+          new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![^<]*>)`, "gi"),
+          `<mark class="bg-amber-400/35 text-amber-100 px-0.5 rounded">$1</mark>`
+        );
+      }
+      bodyEl.innerHTML = html;
+      bodyEl.querySelectorAll(".answer-chip").forEach(chip => chip.classList.toggle("hidden", answersHidden));
+    }
+
+    window.openReader = function(id) {
+      const item = PDF_SUMMARIES.find(p => p.id === id);
+      if (!item) return;
+      activeReaderId = id;
+      activeReaderSection = "full";
+      answersHidden = false;
+      document.getElementById("readerSearchInput").value = "";
+      document.querySelectorAll("#readerSectionPills .pill-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === "full"));
+      document.getElementById("readerBadge").textContent = `ملخص PDF • ${item.pages}`;
+      document.getElementById("readerTitle").textContent = `${item.icon} ${item.title}`;
+      renderReaderContent(item, "", "full");
+      readerModal.classList.remove("hidden");
+    };
+
+    document.querySelectorAll("#readerSectionPills .pill-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeReaderSection = btn.dataset.sec;
+        document.querySelectorAll("#readerSectionPills .pill-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === activeReaderSection));
+        const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
+        if (item) renderReaderContent(item, document.getElementById("readerSearchInput").value, activeReaderSection);
+      });
+    });
+
+    document.getElementById("toggleAnswersBtn").addEventListener("click", () => {
+      answersHidden = !answersHidden;
+      const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
+      if (item) renderReaderContent(item, document.getElementById("readerSearchInput").value, activeReaderSection);
+    });
+
+    document.getElementById("readerSearchInput").addEventListener("input", (e) => {
+      const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
+      if (item) renderReaderContent(item, e.target.value, activeReaderSection);
+    });
+
+    window.downloadOrPrintPdf = function(id) {
+      const item = PDF_SUMMARIES.find(p => p.id === id);
+      if (!item) return;
+      const win = window.open("", "_blank");
+      if (!win) return;
+      win.document.write(`<html lang="ar" dir="rtl"><body style="font-family:Cairo,sans-serif;padding:24px;"><h2>${item.title}</h2>${buildSectionHtml(item, "full")}</body></html>`);
+      win.document.close();
+      win.print();
+    };
+    document.getElementById("readerDownloadLink").addEventListener("click", () => downloadOrPrintPdf(activeReaderId));
+    document.getElementById("closeReaderBtn").addEventListener("click", () => readerModal.classList.add("hidden"));
+    document.getElementById("readerStartExamBtn").addEventListener("click", () => { readerModal.classList.add("hidden"); startExam(activeReaderId); });
+
+    function renderSubjectOptions() {
+      subjectSelect.innerHTML = Object.entries(BANK).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+      renderExamQuestions(currentExamKey);
+    }
+    window.startExam = function(key) { currentExamKey = key; subjectSelect.value = key; renderExamQuestions(key); switchTab("exams"); };
+    subjectSelect.addEventListener("change", () => { currentExamKey = subjectSelect.value; renderExamQuestions(currentExamKey); });
+    questionTypeFilter.addEventListener("change", () => { activeQuestionType = questionTypeFilter.value; renderExamQuestions(currentExamKey); });
+
+    function getFilteredQuestions(key) {
+      const subj = BANK[key];
+      if (!subj || !Array.isArray(subj.questions)) return [];
+      return subj.questions.map((q, origIdx) => ({ ...q, origIdx })).filter(q => activeQuestionType === "all" || q.type === activeQuestionType);
+    }
+
+    function getProgressKey(key) { return `egoth_exam_progress_${key}`; }
+
+    function saveExamProgress(showNotice = true) {
+      localStorage.setItem(getProgressKey(currentExamKey), JSON.stringify({
+        typeFilter: activeQuestionType,
+        userAnswers,
+        essayAnswers
+      }));
+      if (showNotice) {
+        const el = document.getElementById("saveStatusText");
+        el.textContent = "تم حفظ تقدمك بنجاح.";
+        el.className = "text-xs text-emerald-300 font-bold";
+      }
+    }
+
+    function renderExamQuestions(key) {
+      const subj = BANK[key];
+      if (!subj || !Array.isArray(subj.questions)) return;
+      userAnswers = {};
+      essayAnswers = {};
+      try {
+        const saved = JSON.parse(localStorage.getItem(getProgressKey(key)) || "null");
+        if (saved) {
+          userAnswers = saved.userAnswers || {};
+          essayAnswers = saved.essayAnswers || {};
+        }
+      } catch (_) {}
+      resultBox.classList.add("hidden");
+
+      const list = getFilteredQuestions(key);
+      document.getElementById("examSubjectTitle").textContent = `امتحان: ${subj.name}`;
+      document.getElementById("examMetaSubtitle").textContent = `النسخة المعتمدة: ${list.length} سؤالاً فريداً بدون تكرار (${subj.questions.length} إجمالي المادة).`;
+      document.getElementById("examSetsBar")?.classList.add("hidden");
+
+      questionsContainer.innerHTML = list.map((item, idx) => {
+        const chosen = userAnswers[item.origIdx];
+        const isObjective = item.type !== "essay";
+        const isWrong = isObjective && chosen !== undefined && chosen !== item.answer;
+        const savedEssay = essayAnswers[item.origIdx] || "";
+        const bodyHtml = item.type === "essay"
+          ? `<textarea id="essayInput_${item.origIdx}" rows="3" oninput="selectEssay(${item.origIdx}, this.value)" class="w-full px-4 py-3 rounded-xl bg-[#0d1629] border border-slate-700 text-amber-100 text-sm">${savedEssay}</textarea>
+             <div class="mt-2.5 flex items-center justify-between gap-2 flex-wrap">
+               <span id="essayStatus_${item.origIdx}" class="text-xs text-slate-400">${savedEssay ? "تم حفظ إجابتك" : "اكتب إجابتك ثم اضغط خلصت"}</span>
+               <button type="button" onclick="finishEssayQuestion(${item.origIdx})" class="px-4 py-2 rounded-xl gold-gradient text-[#070d19] font-black text-xs cursor-pointer hover:brightness-105 transition">خلصت ✓</button>
+             </div>`
+          : `<div class="space-y-2">${item.options.map((opt, oIdx) => `<label class="option-card block cursor-pointer"><input type="radio" name="q_${item.origIdx}" class="hidden" ${chosen === oIdx ? "checked" : ""} onchange="selectAnswer(${item.origIdx}, ${oIdx})" /><div class="option-label px-4 py-2.5 rounded-xl bg-[#0d1629] border border-slate-800 text-slate-200 text-sm font-semibold">${opt}</div></label>`).join("")}</div>`;
+        const correctText = item.type === "essay" ? item.modelAnswer : `${item.options[item.answer]}${item.explanation ? ` — ${item.explanation}` : ""}`;
+        return `<div id="qCard_${item.origIdx}" class="bg-[#070d19] border border-slate-800 rounded-2xl p-4">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <p class="font-bold text-sm text-white">${idx + 1}. ${item.q}</p>
+            <button type="button" onclick="toggleQuestionAnswer(${item.origIdx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 cursor-pointer shrink-0">الإجابة</button>
+          </div>
+          ${bodyHtml}
+          <div id="qFeedback_${item.origIdx}" class="${isWrong ? "" : "hidden"} mt-3 p-3 rounded-xl text-xs font-bold ${isWrong ? "bg-rose-500/10 border border-rose-500/30 text-rose-200" : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-200"}">
+            ${isWrong ? "ده غلط — " : ""}الإجابة الصحيحة: <span class="text-emerald-300">${correctText}</span>
+          </div>
+        </div>`;
+      }).join("");
+      updateProgress();
+    }
+
+    window.toggleQuestionAnswer = function(qIdx) {
+      const box = document.getElementById(`qFeedback_${qIdx}`);
+      if (box) box.classList.toggle("hidden");
+    };
+
+    window.selectAnswer = function(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      const subj = BANK[currentExamKey];
+      const q = subj && subj.questions[qIdx];
+      const box = document.getElementById(`qFeedback_${qIdx}`);
+      const card = document.getElementById(`qCard_${qIdx}`);
+      if (q && box) {
+        const isCorrect = oIdx === q.answer;
+        const correctText = `${q.options[q.answer]}${q.explanation ? ` — ${q.explanation}` : ""}`;
+        box.classList.remove("hidden");
+        box.className = `mt-3 p-3 rounded-xl text-xs font-bold ${
+          isCorrect
+            ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-200"
+            : "bg-rose-500/10 border border-rose-500/30 text-rose-200"
+        }`;
+        box.innerHTML = isCorrect
+          ? `إجابة صحيحة ✓ — <span class="text-emerald-300">${correctText}</span>`
+          : `ده غلط — إجابتك: <span class="text-rose-300">${q.options[oIdx]}</span> | الإجابة الصحيحة: <span class="text-emerald-300">${correctText}</span>`;
+      }
+      if (card && q) {
+        card.classList.toggle("border-rose-500/50", oIdx !== q.answer);
+        card.classList.toggle("border-emerald-500/40", oIdx === q.answer);
+      }
+      saveExamProgress(false);
+      updateProgress();
+    };
+    window.selectEssay = function(qIdx, val) { if (val.trim()) essayAnswers[qIdx] = val.trim(); else delete essayAnswers[qIdx]; saveExamProgress(false); updateProgress(); };
+
+    window.finishEssayQuestion = function(qIdx) {
+      const input = document.getElementById(`essayInput_${qIdx}`);
+      const statusEl = document.getElementById(`essayStatus_${qIdx}`);
+      const box = document.getElementById(`qFeedback_${qIdx}`);
+      const subj = BANK[currentExamKey];
+      const q = subj && subj.questions[qIdx];
+      const val = input ? input.value.trim() : "";
+
+      if (val) essayAnswers[qIdx] = val;
+      else delete essayAnswers[qIdx];
+
+      saveExamProgress(false);
+      updateProgress();
+
+      if (statusEl) {
+        statusEl.textContent = val ? "خلصت — تم حفظ إجابتك ومقارنتها بالإجابة النموذجية" : "خلصت — لم تكتب نصاً، هذه هي الإجابة النموذجية";
+        statusEl.className = "text-xs text-emerald-300 font-bold";
+      }
+
+      if (box && q) {
+        box.className = "mt-3 p-3 rounded-xl text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 space-y-1";
+        box.innerHTML = `<div>خلصت ✓ الإجابة المقالية الصحيحة: <span class="text-emerald-300">${q.modelAnswer}</span></div>${val ? `<div class="text-slate-300 font-semibold">إجابتك: <span class="text-amber-200">${val}</span></div>` : ""}`;
+      }
+    };
+
+    document.getElementById("saveProgressBtn").addEventListener("click", () => saveExamProgress(true));
+
+    function updateProgress() {
+      const list = getFilteredQuestions(currentExamKey);
+      const answered = list.filter(q => q.type === "essay" ? Boolean(essayAnswers[q.origIdx]) : userAnswers[q.origIdx] !== undefined).length;
+      const pct = list.length ? Math.round((answered / list.length) * 100) : 0;
+      document.getElementById("progressText").textContent = `تمت الإجابة على ${answered} من ${list.length}`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function evaluateExam(isStoppedEarly = false) {
+      const list = getFilteredQuestions(currentExamKey);
+      const objList = list.filter(q => q.type !== "essay");
+      let score = 0;
+      objList.forEach(q => { if (userAnswers[q.origIdx] === q.answer) score++; });
+      const pct = objList.length ? Math.round((score / objList.length) * 100) : 100;
+      completedSubjects.add(currentExamKey);
+      localStorage.setItem("egoth_completed_subjects", JSON.stringify(Array.from(completedSubjects)));
+      renderPdfCards();
+      resultBox.innerHTML = `
+        <div class="p-5 rounded-2xl border ${pct >= 50 ? "bg-emerald-500/10 border-emerald-500/35" : "bg-rose-500/10 border-rose-500/35"}">
+          <h3 class="text-lg font-black ${pct >= 50 ? "text-emerald-300" : "text-rose-300"}">${isStoppedEarly ? "تم إيقاف الامتحان — " : ""}النتيجة: ${score} / ${objList.length} (${pct}%)</h3>
+        </div>
+        <div class="space-y-3">${list.map((q, idx) => {
+          if (q.type === "essay") return `<div class="p-4 rounded-2xl border bg-purple-500/5 border-purple-500/25"><p class="font-bold text-sm text-white">${idx + 1}. ${q.q}</p><p class="text-xs text-emerald-300 mt-1">النموذجية: ${q.modelAnswer}</p></div>`;
+          const chosen = userAnswers[q.origIdx];
+          const ok = chosen === q.answer;
+          return `<div class="p-4 rounded-2xl border ${ok ? "bg-emerald-500/5 border-emerald-500/25" : "bg-rose-500/5 border-rose-500/25"}"><p class="font-bold text-sm text-white">${idx + 1}. ${q.q}</p><p class="text-xs mt-1 ${ok ? "text-emerald-300" : "text-rose-300"}">${ok ? "إجابتك:" : "ده غلط — إجابتك:"} <strong>${chosen !== undefined ? q.options[chosen] : "لم تُجب"}</strong></p>${!ok ? `<p class="text-xs text-emerald-300">الإجابة الصح: <strong>${q.options[q.answer]}</strong></p>` : ""}</div>`;
+        }).join("")}</div>
+      `;
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("stopExamBtn").addEventListener("click", () => evaluateExam(true));
+    document.getElementById("topStopExamBtn").addEventListener("click", () => evaluateExam(true));
+    document.getElementById("submitExamBtn").addEventListener("click", () => evaluateExam(false));
+    document.getElementById("resetExamBtn").addEventListener("click", () => {
+      userAnswers = {};
+      essayAnswers = {};
+      localStorage.removeItem(getProgressKey(currentExamKey));
+      const statusEl = document.getElementById("saveStatusText");
+      if (statusEl) {
+        statusEl.textContent = "تمت إعادة ضبط الامتحان والبدء من جديد.";
+        statusEl.className = "text-xs text-amber-300 font-bold";
+      }
+      renderExamQuestions(currentExamKey);
+    });
+  </script>
+</body>
+</html>
