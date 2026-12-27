@@ -310,6 +310,9 @@
  </div>
 
  <div class="flex items-center gap-2 flex-wrap">
+ <button id="explainPlatformBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 transition cursor-pointer">
+ 📖 شرح المنصة
+ </button>
  <button id="remoteReadBtn" type="button" aria-pressed="false" class="remote-read-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/40 transition cursor-pointer">
  تفعيل القراءة عن بُعد
  </button>
@@ -339,7 +342,7 @@
  </span>
  <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">بوابة الاختبارات وملخصات PDF</h1>
  <p class="text-slate-300/80 text-sm leading-relaxed">
- أدخل كود الدخول لفتح <span class="text-amber-300 font-bold">10 مواد (5 صفحات لكل مادة)</span> وبنك أسئلة فريد من <span class="text-amber-300 font-bold">60+ سؤالاً </span>.
+ أدخل كود الدخول لفتح <span class="text-amber-300 font-bold">10 مواد (5 صفحات لكل مادة)</span> وبنك أسئلة فريد من <span class="text-amber-300 font-bold">70–88 سؤالاً </span>.
  </p>
  </div>
 
@@ -377,7 +380,7 @@
  <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-500/20">
  <div class="flex flex-wrap gap-2">
  <button data-tab="pdfs" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold gold-gradient text-[#070d19] shadow-md shadow-amber-500/15 cursor-pointer transition">📚 ملخصات PDF (10 مواد • 5 صفحات)</button>
- <button data-tab="exams" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#0d1629] text-slate-200 border border-amber-500/25 hover:border-amber-400/60 cursor-pointer transition">📝 الامتحانات (60+ سؤال )</button>
+ <button data-tab="exams" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#0d1629] text-slate-200 border border-amber-500/25 hover:border-amber-400/60 cursor-pointer transition">📝 الامتحانات (70–88 سؤال )</button>
  </div>
  <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-slate-300">الامتحانات المنجزة: <span id="completedCount" class="text-amber-300 font-black">0 / 10</span></div>
  </div>
@@ -469,6 +472,7 @@
  <button type="button" data-sec="rules" class="pill-nav-btn">قواعد وحفظ</button>
  <button type="button" data-sec="tables" class="pill-nav-btn">جداول المقارنة</button>
  <button type="button" data-sec="traps" class="pill-nav-btn">فخاخ الامتحان</button>
+ <button type="button" data-sec="important" class="pill-nav-btn">⭐ أسئلة مهمة</button>
  <button type="button" data-sec="bank" class="pill-nav-btn">بنك الأسئلة</button>
  </div>
  <button type="button" id="toggleAnswersBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-extrabold border border-emerald-400/35 cursor-pointer shrink-0">إخفاء / إظهار الإجابات</button>
@@ -480,7 +484,55 @@
  <button type="button" id="readerDownloadLink" class="px-4 py-2 rounded-xl bg-[#070d19] hover:bg-slate-800 text-amber-200 text-xs sm:text-sm font-bold border border-amber-500/30 cursor-pointer">طباعة / PDF</button>
  <button type="button" onclick="downloadAllPdfsPrint()" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-extrabold border border-emerald-400/35 cursor-pointer">PDF جميع الملخصات للحفظ والطباعة</button>
  </div>
+ <div class="flex flex-wrap items-center gap-2">
+ <button type="button" id="readerYouTubeBtn" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 text-xs sm:text-sm font-extrabold border border-rose-400/35 cursor-pointer">▶ شرح يوتيوب</button>
  <button id="readerStartExamBtn" class="px-5 py-2.5 rounded-xl gold-gradient text-[#070d19] text-xs sm:text-sm font-black cursor-pointer">ابدأ امتحان هذه المادة ←</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+
+ <!-- نافذة فيديوهات الشرح على يوتيوب -->
+ <div id="ytModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+ <div class="glass w-full max-w-xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-amber-400/40">
+ <div class="flex items-start justify-between gap-3 pb-3 border-b border-amber-500/25">
+ <div>
+ <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-1">YouTube</span>
+ <h3 id="ytModalTitle" class="text-lg sm:text-xl font-black text-amber-200">فيديوهات الشرح</h3>
+ </div>
+ <button type="button" id="closeYtModalBtn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 font-bold text-xl cursor-pointer shrink-0">×</button>
+ </div>
+ <div id="ytModalList" class="py-4 space-y-2.5"></div>
+ </div>
+ </div>
+
+ <!-- نافذة شرح المنصة (نصي فقط بدون صوت ذكاء اصناعي) -->
+ <div id="platformGuideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+ <div class="glass w-full max-w-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-emerald-400/40 max-h-[90vh] flex flex-col">
+ <div class="flex items-start justify-between gap-3 pb-3 border-b border-emerald-500/25">
+ <div>
+ <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-1">دليل الاستخدام</span>
+ <h3 class="text-lg sm:text-xl font-black text-emerald-200">شرح منصة إيجوث الإسكندرية (E.G.O.T.H. VIP)</h3>
+ </div>
+ <button type="button" id="closeGuideModalBtn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-200 font-bold text-xl cursor-pointer shrink-0">×</button>
+ </div>
+
+ <div class="my-4 p-4 rounded-2xl bg-[#070d19]/90 border border-slate-800 overflow-y-auto flex-1 space-y-3 text-xs sm:text-sm leading-relaxed text-slate-200">
+ <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-100 font-bold">
+ أهلاً بيك في منصة إيجوث الإسكندرية VIP. المنصة مقسمة لجزئين رئيسيين عشان تذاكر وتراجع بسرعة:
+ </div>
+ <ul class="list-disc pr-5 space-y-2">
+ <li><strong class="text-amber-300">ملخصات PDF (10 مواد):</strong> كل مادة فيها 5 صفحات شاملة + نص الـ PDF الكامل + مقارنات مباشرة + فخاخ الامتحان + بحث داخلي + إمكانية الطباعة أو الحفظ PDF.</li>
+ <li><strong class="text-amber-300">الامتحانات التفاعلية (70–88 سؤال لكل مادة):</strong> اختيارات، صح وخطأ، ومقالي مع تصحيح فوري، حفظ التقدم، زر إيقاف وعرض النتيجة، وتسجيل الأخطاء تلقائياً لوضع «مراجعة الأخطاء فقط».</li>
+ <li><strong class="text-sky-300">القراءة عن بُعد:</strong> تكبير الخط وتوسيع المساحة لراحة العين أثناء المذاكرة أو العرض على شاشة.</li>
+ <li><strong class="text-rose-300">شرح يوتيوب:</strong> روابط مراجعة مباشرة لكل مادة من داخل الكارت أو نافذة القراءة.</li>
+ </ul>
+ </div>
+
+ <div class="pt-3 border-t border-slate-800 flex items-center justify-end gap-2">
+ <button type="button" id="guideGoPdfsBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 text-xs sm:text-sm font-bold cursor-pointer">الذهاب للملخصات</button>
+ <button type="button" id="guideGoExamsBtn" class="px-5 py-2.5 rounded-xl gold-gradient text-[#070d19] text-xs sm:text-sm font-black cursor-pointer">الذهاب للامتحانات</button>
  </div>
  </div>
  </div>
@@ -1208,50 +1260,54 @@
  }
  const devId = getDeviceId();
  const controller = new AbortController();
- const timer = setTimeout(() => controller.abort(), 2500);
- try {
+ const timer = setTimeout(() => controller.abort(), 3500);
  const url = `${RTDB_URL}/codes/${encodeURIComponent(code)}.json`;
+ try {
  const res = await fetch(url, { signal: controller.signal });
  clearTimeout(timer);
- if (!res.ok) throw new Error("offline");
+ if (res.status === 401 || res.status === 403) {
+ return { ok: false, message: "تعذر التحقق من الكود: صلاحيات Firebase مقيدة (راجع قواعد RTDB)." };
+ }
+ if (!res.ok) {
+ return { ok: false, message: "تعذر الاتصال بخادم الأكواد حالياً. تحقق من الإنترنت وأعد المحاولة." };
+ }
  const data = await res.json();
 
- if (!data) {
- const claimPayload = { used: true, deviceId: devId, claimedAt: new Date().toISOString() };
- const putRes = await fetch(url, {
- method: "PUT",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify(claimPayload)
- });
- if (!putRes.ok) throw new Error("claim_failed");
- const localUsed = JSON.parse(localStorage.getItem("egoth_local_codes") || "{}");
- localUsed[code] = devId;
- localStorage.setItem("egoth_local_codes", JSON.stringify(localUsed));
- return { ok: true };
+ // الكود غير موجود في قاعدة البيانات -> مرفوض إلا إذا تم إنشاؤه مسبقاً من لوحة الأدمن
+ if (!data || typeof data !== "object") {
+ return { ok: false, message: "هذا الكود غير مسجل أو غير صالح." };
  }
 
+ // التحقق من حالة التفعيل/الإلغاء إن وُجدت
+ if (data.disabled === true || data.active === false) {
+ return { ok: false, message: "هذا الكود موقوف أو ملغي." };
+ }
+
+ // التحقق من تاريخ الانتهاء إن وُجد
+ if (data.expiresAt && Date.now() > Date.parse(data.expiresAt)) {
+ return { ok: false, message: "انتهت صلاحية هذا الكود." };
+ }
+
+ // ربط الكود بجهاز واحد فقط (Single-Device Lock)
  if (data.used === true && data.deviceId && data.deviceId !== devId) {
- return { ok: false, message: "الكود مستخدم على جهاز آخر." };
+ return { ok: false, message: "الكود مستخدم على جهاز آخر ولا يمكن استخدامه من أكثر من جهاز." };
  }
 
  if (!data.deviceId) {
- await fetch(url, {
+ const claimRes = await fetch(url, {
  method: "PATCH",
  headers: { "Content-Type": "application/json" },
  body: JSON.stringify({ used: true, deviceId: devId, claimedAt: new Date().toISOString() })
  });
+ if (!claimRes.ok) {
+ return { ok: false, message: "تعذر ربط الكود بجهازك. حاول مرة أخرى." };
+ }
  }
 
  return { ok: true };
  } catch (_) {
  clearTimeout(timer);
- const localUsed = JSON.parse(localStorage.getItem("egoth_local_codes") || "{}");
- if (localUsed[code] && localUsed[code] !== devId) {
- return { ok: false, message: "الكود مستخدم مسبقاً على جهاز آخر." };
- }
- localUsed[code] = devId;
- localStorage.setItem("egoth_local_codes", JSON.stringify(localUsed));
- return { ok: true };
+ return { ok: false, message: "فشل التحقق من الكود عبر الإنترنت. حماية الأكواد تتطلب اتصالاً بقاعدة البيانات." };
  }
  }
 
@@ -1338,8 +1394,9 @@
  <button type="button" onclick="openReader('${p.id}')" class="w-full py-2.5 rounded-xl gold-gradient text-[#070d19] font-extrabold text-xs sm:text-sm hover:brightness-105 transition cursor-pointer">عرض الملخص (5 صفحات)</button>
  <div class="grid grid-cols-2 gap-2">
  <button type="button" onclick="downloadOrPrintPdf('${p.id}')" class="py-2 rounded-xl text-center bg-[#070d19] hover:bg-slate-800 text-amber-200 text-xs font-bold border border-amber-500/30 transition cursor-pointer">طباعة / PDF</button>
- <button type="button" onclick="startExam('${p.id}')" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold border border-sky-400/30 transition cursor-pointer">امتحان (60+ سؤال)</button>
+ <button type="button" onclick="startExam('${p.id}')" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold border border-sky-400/30 transition cursor-pointer">امتحان (70–88 سؤال)</button>
  </div>
+ <button type="button" onclick="openYouTubeVideos('${p.id}')" class="w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 text-xs font-extrabold border border-rose-400/35 transition cursor-pointer">▶ شرح المادة على يوتيوب</button>
  </div>
  </article>
  `;
@@ -1365,6 +1422,7 @@
  ? `<div class="stat-grid">${item.stats.map(s => `<div class="stat-tile"><div class="stat-val">${s.val}</div><div class="stat-lbl">${s.lbl}</div></div>`).join("")}</div>`
  : "";
  const secs = item.sections || {};
+ if (sec === "important") return buildImportantQuestionsSectionHtml(item.id);
  if (sec === "full") {
  return [
  statsHtml,
@@ -1456,7 +1514,7 @@
  </section>
  `;
  }).join("");
- win.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>جميع الملخصات VIP - إيجوث الإسكندرية</title></head><body>${parts}</body></html>`);
+ win.document.write('<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>جميع الملخصات VIP - إيجوث الإسكندرية</title></head><body>' + parts + '</body></html>');
  win.document.close();
  win.focus();
  win.print();
@@ -1464,6 +1522,60 @@
  document.getElementById("readerDownloadLink").addEventListener("click", () => downloadOrPrintPdf(activeReaderId));
  document.getElementById("closeReaderBtn").addEventListener("click", () => readerModal.classList.add("hidden"));
  document.getElementById("readerStartExamBtn").addEventListener("click", () => { readerModal.classList.add("hidden"); startExam(activeReaderId); });
+
+ const YOUTUBE_VIDEOS = {
+ etiquette: [
+ { label: "دورة البروتوكول والاتيكيت (د. غادة أشرف)", url: "https://www.youtube.com/watch?v=n75YWoqd9OU" },
+ { label: "البروتوكول والاتيكيت", url: "https://www.youtube.com/watch?v=UL-QuPg-bPA" },
+ { label: "فن الاتيكيت والبروتوكول في استقبال الضيوف", url: "https://www.youtube.com/watch?v=kn1KUwvOef4" }
+ ],
+ tourism: [
+ { label: "مراجعة المحاضرة الأولى: السياحة والبيئة", url: "https://www.youtube.com/watch?v=yxI6X9iVW5w" },
+ { label: "أنماط السياحة 1", url: "https://www.youtube.com/watch?v=QcITTeftvfg" },
+ { label: "محاضرة السياحة المستدامة", url: "https://www.youtube.com/watch?v=B62E7bhERYw" }
+ ],
+ intro_tourism: [
+ { label: "أنماط السياحة 1", url: "https://www.youtube.com/watch?v=QcITTeftvfg" },
+ { label: "مراجعة المحاضرة الأولى: السياحة والبيئة", url: "https://www.youtube.com/watch?v=yxI6X9iVW5w" }
+ ],
+ history: [
+ { label: "الدحيح - الفراعنة في 1602 ثانية", url: "https://www.youtube.com/watch?v=NDiAWaODyXM" },
+ { label: "ملامح من تاريخ مصر القديمة الفرعونية", url: "https://www.youtube.com/watch?v=O6AfX8nfEpc" },
+ { label: "كتاب مصر الفرعونية كامل (مسموع)", url: "https://www.youtube.com/watch?v=fXeo_bPjFkY" }
+ ],
+ management: [
+ { label: "كورس مبادئ الإدارة (١) أساسيات الإدارة", url: "https://www.youtube.com/watch?v=peP5hn_f71Y" },
+ { label: "مراجعة شاملة على مادة مبادئ الإدارة", url: "https://www.youtube.com/watch?v=AfiUEjFIYjM" },
+ { label: "مبادئ الإدارة - التنظيم", url: "https://www.youtube.com/watch?v=YsyoGrVYnW8" }
+ ],
+ italian: [
+ { label: "تعلم اللغة الإيطالية (مقطع سريع)", url: "https://www.youtube.com/watch?v=CS0KSiRfTBo" }
+ ]
+ };
+
+ const ytModal = document.getElementById("ytModal");
+ const ytModalTitle = document.getElementById("ytModalTitle");
+ const ytModalList = document.getElementById("ytModalList");
+ window.openYouTubeVideos = function(id) {
+ const item = PDF_SUMMARIES.find(p => p.id === id);
+ const vids = YOUTUBE_VIDEOS[id] || [];
+ ytModalTitle.textContent = `شرح ${item ? item.title : id} على يوتيوب`;
+ if (!vids.length) {
+ ytModalList.innerHTML = `<div class="p-4 rounded-2xl bg-[#070d19] border border-slate-700 text-xs sm:text-sm text-slate-300 text-center">لا توجد روابط عربية مباشرة محفوظة لهذه المادة حالياً.</div>`;
+ } else {
+ ytModalList.innerHTML = vids.map((v, i) => `
+ <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#070d19] hover:bg-slate-800/90 border border-amber-500/25 hover:border-amber-400/60 transition">
+ <span class="text-xs sm:text-sm font-bold text-amber-200">${i + 1}. ${v.label}</span>
+ <span class="px-3 py-1 rounded-xl bg-rose-500/20 text-rose-200 text-xs font-extrabold shrink-0">فتح ▶</span>
+ </a>
+ `).join("");
+ }
+ ytModal.classList.remove("hidden");
+ };
+ document.getElementById("closeYtModalBtn").addEventListener("click", () => ytModal.classList.add("hidden"));
+ ytModal.addEventListener("click", (e) => { if (e.target === ytModal) ytModal.classList.add("hidden"); });
+ document.getElementById("readerYouTubeBtn").addEventListener("click", () => openYouTubeVideos(activeReaderId));
+
 
  function renderSubjectOptions() {
  subjectSelect.innerHTML = Object.entries(BANK).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
@@ -1722,6 +1834,28 @@
  localStorage.removeItem(getMistakesKey(currentExamKey));
  renderExamQuestions(currentExamKey);
  };
+ // شرح المنصة (نصي فقط بدون صوت ذكاء اصناعي)
+ const platformGuideModal = document.getElementById("platformGuideModal");
+ function openPlatformGuide() {
+ platformGuideModal?.classList.remove("hidden");
+ }
+ function closePlatformGuide() {
+ platformGuideModal?.classList.add("hidden");
+ }
+ document.getElementById("explainPlatformBtn")?.addEventListener("click", openPlatformGuide);
+ document.getElementById("closeGuideModalBtn")?.addEventListener("click", closePlatformGuide);
+ platformGuideModal?.addEventListener("click", (e) => {
+ if (e.target === platformGuideModal) closePlatformGuide();
+ });
+ document.getElementById("guideGoPdfsBtn")?.addEventListener("click", () => {
+ closePlatformGuide();
+ switchTab("pdfs");
+ });
+ document.getElementById("guideGoExamsBtn")?.addEventListener("click", () => {
+ closePlatformGuide();
+ switchTab("exams");
+ });
+
  document.getElementById("resetExamBtn").addEventListener("click", () => {
  userAnswers = {};
  essayAnswers = {};
@@ -1730,5 +1864,94 @@
  renderExamQuestions(currentExamKey);
  });
  </script>
+
+<script id="extendedBanksAndReaderQuestions">
+(function() {
+  const EXTRA_BANK = window.EXTRA_BANK = {"german": [{"type": "mcq", "q": "Wie fragt man nach dem Namen / Vorstellung?", "options": ["Wie heißt du?", "Wie spät ist es?", "Wo ist der Pool?"], "answer": 0, "explanation": "Vorstellung im Hotel"}, {"type": "mcq", "q": "Am Abend sagt man zur Begrüßung eines Gastes im Hotel:", "options": ["Guten Abend", "Guten Morgen", "Bis morgen"], "answer": 0, "explanation": "Begrüßung am Abend"}, {"type": "mcq", "q": "Die Person, die die Gäste an der Rezeption empfängt, ist:", "options": ["Rezeptionist / Rezeptionistin", "Koch", "Gärtner"], "answer": 0, "explanation": "Front Office"}, {"type": "mcq", "q": "Ergänzen Sie: 'Wie kann ich Ihnen ___?'", "options": ["helfen", "essen", "schlafen"], "answer": 0, "explanation": "Höflicher Service"}, {"type": "mcq", "q": "Ein Zimmer mit zwei getrennten Betten heißt:", "options": ["Zweibettzimmer (Twin)", "Einzelzimmer", "Doppelzimmer"], "answer": 0, "explanation": "Zimmerarten"}, {"type": "mcq", "q": "Um nach dem Preis eines Zimmers zu fragen, sagt der Gast:", "options": ["Wie viel kostet das Zimmer pro Nacht?", "Wie spät ist es?", "Wo ist der Pool?"], "answer": 0, "explanation": "Reservierung"}, {"type": "mcq", "q": "Das Dokument für die Einreise in ein fremdes Land ist:", "options": ["der Reisepass (und das Visum)", "die Speisekarte", "das Handtuch"], "answer": 0, "explanation": "Reisedokumente"}, {"type": "mcq", "q": "Wählen Sie die richtige Verbform: 'Wir ___ in einem Fünf-Sterne-Hotel.'", "options": ["reservieren", "reserviert", "reservierst"], "answer": 0, "explanation": "Präsens wir"}, {"type": "mcq", "q": "Die Buchungsart 'Vollpension' beinhaltet:", "options": ["Zimmer und drei Mahlzeiten", "nur das Zimmer", "Zimmer und Frühstück"], "answer": 0, "explanation": "Verpflegung"}, {"type": "mcq", "q": "Zum Bezahlen im Restaurant bittet der Gast um:", "options": ["die Rechnung, bitte", "den Schlüssel, bitte", "den Koffer"], "answer": 0, "explanation": "Restaurant"}, {"type": "mcq", "q": "Wählen Sie den richtigen Artikel: '___ Flugzeug startet um acht Uhr.'", "options": ["Das", "Der", "Die"], "answer": 0, "explanation": "das Flugzeug"}, {"type": "mcq", "q": "Welches Wort bezeichnet die Taschen und Koffer eines Reisenden?", "options": ["Das Gepäck", "Das Essen", "Die Handtücher"], "answer": 0, "explanation": "Gepäck"}, {"type": "mcq", "q": "Der Ort, an dem Flugzeuge ankommen und abfliegen, ist:", "options": ["der Flughafen", "der Bahnhof", "das Museum"], "answer": 0, "explanation": "Verkehr"}, {"type": "mcq", "q": "'Ich möchte für zwei Nächte ___.'", "options": ["buchen", "buche", "bucht"], "answer": 0, "explanation": "Modalverb + Infinitiv"}, {"type": "mcq", "q": "Das Gegenteil von 'die Ankunft' ist:", "options": ["die Abreise", "der Eingang", "der Aufenthalt"], "answer": 0, "explanation": "Check-out / Abreise"}, {"type": "mcq", "q": "Welchen Ausdruck benutzt man, um dem Gast eine gute Reise zu wünschen?", "options": ["Gute Reise!", "Guten Appetit!", "Gute Nacht!"], "answer": 0, "explanation": "Verabschiedung"}, {"type": "tf", "q": "'Guten Morgen' sagt man am Morgen und am Vormittag, um einen Gast zu begrüßen.", "options": ["Richtig", "Falsch"], "answer": 0, "explanation": "Richtig"}, {"type": "tf", "q": "Die 'Rezeption' ist der Ort, an dem die Gäste zu Abend essen.", "options": ["Richtig", "Falsch"], "answer": 1, "explanation": "Falsch — das ist im Restaurant"}, {"type": "tf", "q": "'Halbpension' beinhaltet das Zimmer, Frühstück und eine Hauptmahlzeit.", "options": ["Richtig", "Falsch"], "answer": 0, "explanation": "Richtig"}, {"type": "tf", "q": "'Das Hotel ist ausgebucht' bedeutet, dass es viele freie Zimmer gibt.", "options": ["Richtig", "Falsch"], "answer": 1, "explanation": "Falsch — keine freien Zimmer"}, {"type": "tf", "q": "Auf Deutsch benutzt man für Gäste aus Höflichkeit die Anrede 'Sie'.", "options": ["Richtig", "Falsch"], "answer": 0, "explanation": "Richtig"}, {"type": "tf", "q": "Ein 'Hin- und Rückflugticket' gilt nur für die Hinfahrt.", "options": ["Richtig", "Falsch"], "answer": 1, "explanation": "Falsch — Hin- und Rückfahrt"}, {"type": "tf", "q": "Der 'Gepäckträger' hilft den Gästen, ihre Koffer aufs Zimmer zu bringen.", "options": ["Richtig", "Falsch"], "answer": 0, "explanation": "Richtig"}, {"type": "tf", "q": "Die 'Abreise' bedeutet den Moment, in dem der Gast das Hotel verlässt.", "options": ["Richtig", "Falsch"], "answer": 0, "explanation": "Richtig"}, {"type": "essay", "q": "Vergleich: Was ist der Unterschied zwischen einem Einzelzimmer und einem Doppelzimmer?", "modelAnswer": "Ein Einzelzimmer ist für eine Person; ein Doppelzimmer ist für zwei Personen (mit einem großen Bett).", "explanation": "Zimmerarten"}, {"type": "essay", "q": "Vergleich: Was ist der Unterschied zwischen 'Halbpension' und 'Vollpension'?", "modelAnswer": "Halbpension = Zimmer + Frühstück + 1 Mahlzeit; Vollpension = Zimmer + Frühstück + Mittagessen + Abendessen.", "explanation": "Verpflegung"}, {"type": "essay", "q": "Übersetzung ins Deutsche: 'هل لديك حجز مسبق؟'", "modelAnswer": "Haben Sie eine Reservierung?", "explanation": "Rezeption"}, {"type": "essay", "q": "Situation: 'Die Klimaanlage in meinem Zimmer funktioniert nicht.' Höfliche Antwort?", "modelAnswer": "Es tut mir leid für die Unannehmlichkeiten. Ich schicke sofort einen Techniker zur Kontrolle.", "explanation": "Beschwerdemanagement"}], "etiquette": [{"type": "mcq", "q": "أي من المصطلحات التالية يختص بقواعد الذوق العام والسلوك الاجتماعي الراقي؟", "options": ["الإتيكيت", "البروتوكول", "المراسم العسكرية"], "answer": 0, "explanation": "الإتيكيت ذوق عام وسلوك اجتماعي"}, {"type": "mcq", "q": "عند ترتيب أدوات المائدة على الطاولة الرسمية، أين توضع الشوك؟", "options": ["على يسار الطبق", "على يمين الطبق", "أعلى الطبق دائماً"], "answer": 0, "explanation": "الشوك على يسار الطبق"}, {"type": "mcq", "q": "عند الانتهاء من تناول الطعام، كيف يتم وضع الشوكة والسكين على الطبق؟", "options": ["متوازيتين مائلتين نحو الساعة 4 أو 5", "متقاطعتين على شكل (X)", "على المفرش"], "answer": 0, "explanation": "الانتهاء: متوازيتين مائلتين"}, {"type": "mcq", "q": "في إتيكيت المصافحة من الذي يبدأ بمد يده في المواقف الرسمية؟", "options": ["الشخص الأعلى منصباً أو المضيف", "الشخص الأصغر سناً", "المتأخر عن الموعد"], "answer": 0, "explanation": "الأسبقية للمنصب أو المضيف"}, {"type": "mcq", "q": "أين توضع الأكواب (الماء والعصير) على المائدة الرسمية؟", "options": ["أعلى يمين الطبق", "أعلى يسار الطبق", "أسفل يسار الطبق"], "answer": 0, "explanation": "أعلى يمين الطبق"}, {"type": "mcq", "q": "في قواعد البروتوكول، مقعد الشرف في السيارة الرسمية التي يقودها سائق هو:", "options": ["المقعد الخلفي الأيمن مائلاً للسائق", "المقعد الأمامي بجانب السائق", "المقعد الأوسط"], "answer": 0, "explanation": "الخلفي الأيمن"}, {"type": "mcq", "q": "عند تناول الخبز على المائدة الرسمية، الطريقة الصحيحة هي:", "options": ["تقطيعه باليد إلى لقمات صغيرة", "قضمه مباشرة بالكامل", "تقطيعه بسكين اللحم"], "answer": 0, "explanation": "يُقطع باليد"}, {"type": "mcq", "q": "الزي الرسمي الأنسب لمقابلة عمل أو استقبال وفد دبلوماسي رفيع المستوى:", "options": ["البدلة الرسمية الكلاسيكية", "الملابس الرياضية", "الزي الشاطئي"], "answer": 0, "explanation": "البدلة الرسمية"}, {"type": "mcq", "q": "عند استقبال مكالمة هاتفية في الفندق، يُنصح بأن يكون الرد خلال:", "options": ["ثلاث رنات كحد أقصى", "عشر رنات", "دقيقة كاملة"], "answer": 0, "explanation": "3 رنات كحد أقصى"}, {"type": "mcq", "q": "من محظورات إتيكيت المائدة:", "options": ["التحدث أثناء وجود الطعام في الفم", "المضغ والفم مغلق", "استخدام الفوطة لربت الشفاه"], "answer": 0, "explanation": "عدم التحدث أثناء المضغ"}, {"type": "mcq", "q": "أين يوضع العلم الوطني للدولة المضيفة عند رفع علمين معاً على مدخل الفندق؟", "options": ["على يمين المبنى (يسار الناظر من الخارج)", "خلف المبنى", "أسفل علم الضيف"], "answer": 0, "explanation": "المكان الشرفي يمين المبنى"}, {"type": "mcq", "q": "في الاستماع الجيد للضيف الغاضب، السلوك المهني الصحيح هو:", "options": ["الإنصات باهتمام دون مقاطعة مع إظهار التعاطف وتقديم حل", "مقاطعته للدفاع عن الفندق", "تجاهله حتى يهدأ"], "answer": 0, "explanation": "الإنصات والتعاطف"}, {"type": "tf", "q": "يُقصد بالبروتوكول القواعد الرسمية المعتمدة في المراسم الدولية والدبلوماسية.", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "tf", "q": "يُسمح بوضع الهاتف المحمول على مائدة العشاء الرسمية كدليل على الاحترافية.", "options": ["صح", "خطأ"], "answer": 1, "explanation": "خطأ"}, {"type": "tf", "q": "عند تقديم بطاقة العمل (Business Card) تُسلّم باليد اليمنى أو باليدين مع جعل الكتابة مواجهة للمستقبل.", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "tf", "q": "عند مغادرة مائدة الطعام مؤقتاً، توضع الفوطة فوق الطبق الرئيسي مباشرة.", "options": ["صح", "خطأ"], "answer": 1, "explanation": "خطأ — توضع على الكرسي أو يسار الطبق"}, {"type": "essay", "q": "حالة: أثناء عشاء رسمي سقطت شوكة ضيف كبير على الأرض. ما التصرف الصحيح؟", "modelAnswer": "الضيف لا ينحني لالتقاطها؛ الجرسون يعتذر بلباقة ويجلب شوكة نظيفة جديدة ويضعها مكانها ثم يلتقط الواقعة بهدوء.", "explanation": "إتيكيت الخدمة"}, {"type": "essay", "q": "حالة: دخلت قاعة اجتماعات مع مدير فندق ووزير زائر. كيف يكون ترتيب التقديم؟", "modelAnswer": "يُقدم الأقل منصباً/سناً (مدير الفندق) إلى الأعلى منصباً (الوزير الزائر) مع ذكر الاسم والصفة بوضوح.", "explanation": "الأسبقية والبروتوكول"}], "tourism": [{"type": "mcq", "q": "أي نوع من السياحة يركز على زيارة المناطق الطبيعية البكر مع الحفاظ عليها ودعم السكان المحليين؟", "options": ["السياحة البيئية", "سياحة المؤتمرات", "سياحة التسوق"], "answer": 0, "explanation": "Ecotourism"}, {"type": "mcq", "q": "أقصى عدد من الزوار يمكن للموقع السياحي استيعابه دون تدهور بيئي يسمى:", "options": ["الطاقة الاستيعابية", "التلوث البصري", "البصمة الكربونية"], "answer": 0, "explanation": "Carrying Capacity"}, {"type": "mcq", "q": "من تطبيقات الفنادق الخضراء:", "options": ["ترشيد استهلاك المياه وإعادة تدوير النفايات", "ترك التكييف يعمل في الغرف الشاغرة", "استخدام البلاستيك أحادي الاستخدام بكثافة"], "answer": 0, "explanation": "الفنادق الخضراء"}, {"type": "mcq", "q": "أي من المحميات التالية تقع في مصر وتعد موقعاً تراثياً طبيعياً مهماً؟", "options": ["محمية وادي الحيتان", "محمية يلوستون", "محمية سيرينجيتي"], "answer": 0, "explanation": "محميات مصر"}, {"type": "mcq", "q": "يؤدي التوسع العشوائي في بناء الفنادق على السواحل إلى:", "options": ["التلوث البصري وتأكل الشواطئ", "زيادة التنوع البيولوجي", "تنقية مياه البحر"], "answer": 0, "explanation": "آثار بيئية سلبية"}, {"type": "mcq", "q": "المسبب الرئيسي لظاهرة الاحتباس الحراري الناتجة عن الطيران والنقل السياحي:", "options": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين"], "answer": 0, "explanation": "CO2"}, {"type": "mcq", "q": "يُقصد بتقييم الأثر البيئي (EIA) قبل إنشاء مشروع سياحي:", "options": ["دراسة الآثار المحتملة على البيئة قبل التنفيذ لتقليل الأضرار", "حساب الأرباح المالية فقط", "تحديد أسعار الغرف"], "answer": 0, "explanation": "EIA"}, {"type": "mcq", "q": "من ممارسات حماية الشعاب المرجانية أثناء الغوص:", "options": ["عدم الوقوف عليها وتثبيت مراسي القوارب في الأماكن المخصصة", "لمس الشعاب وتكسيرها", "إطعام الأسماك بالخبز"], "answer": 0, "explanation": "حماية الشعاب"}, {"type": "mcq", "q": "منشأة إقامة صغيرة مبنية بمواد محلية وتقلل الأثر البيئي:", "options": ["النزل البيئي (Ecolodge)", "ناطحة سحاب زجاجية", "مركز تسوق تجاري"], "answer": 0, "explanation": "Ecolodge"}, {"type": "mcq", "q": "قاعدة 'التقليل، إعادة الاستخدام، إعادة التدوير' تُعرف بـ:", "options": ["قاعدة الـ 3Rs لإدارة المخلفات", "التسويق السياحي", "البروتوكول الدولي"], "answer": 0, "explanation": "3Rs"}, {"type": "tf", "q": "السياحة البيئية تعني بناء أكبر عدد ممكن من الفنادق داخل المحميات الطبيعية.", "options": ["صح", "خطأ"], "answer": 1, "explanation": "خطأ"}, {"type": "tf", "q": "شهادة 'النجمة الخضراء' في مصر تمنح للفنادق الملتزمة بالمعايير البيئية والاستدامة.", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "tf", "q": "تقاس الطاقة الاستيعابية الاجتماعية بمدى تقبل السكان المحليين لأعداد السياح.", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "essay", "q": "قارن بين السياحة البيئية (Ecotourism) والسياحة الجماعية التقليدية (Mass Tourism).", "modelAnswer": "السياحة البيئية صغيرة النطاق وتدعم الطبيعة والمجتمع؛ التقليدية كثيفة العدد وتركز على الترفيه والربح السريع.", "explanation": "مقارنة هامة"}, {"type": "essay", "q": "حالة: تجاوزت أعداد السياح قدرة محمية طبيعية يومياً. ما المفهوم المتجاوز وما الحل؟", "modelAnswer": "تم تجاوز الطاقة الاستيعابية؛ والحل تنظيم الزوار بالحجز المسبق وتحديد مسارات واضحة وفرض قواعد وغرامات.", "explanation": "إدارة المقاصد"}], "esp": [{"type": "mcq", "q": "The hotel desk where guests register upon arrival is called the:", "options": ["Front Desk / Reception", "Kitchen", "Laundry"], "answer": 0, "explanation": "Front Office"}, {"type": "mcq", "q": "Which meal plan includes breakfast and one main meal (lunch or dinner)?", "options": ["Half Board (HB)", "Bed & Breakfast (BB)", "Room Only (RO)"], "answer": 0, "explanation": "Meal plans"}, {"type": "mcq", "q": "Choose the correct polite question for a receptionist:", "options": ["How may I help you today?", "What do you want?", "Pay now."], "answer": 0, "explanation": "Polite service"}, {"type": "mcq", "q": "If a guest wants to stay for two extra nights, they ask to:", "options": ["extend", "cancel", "refund"], "answer": 0, "explanation": "Extend stay"}, {"type": "mcq", "q": "A 'no-show' guest is someone who:", "options": ["books a room but does not arrive or cancel", "pays in cash", "tips generously"], "answer": 0, "explanation": "No-show"}, {"type": "mcq", "q": "Choose the correct verb form: 'The tour bus ___ at 8:00 AM every morning.'", "options": ["leaves", "leave", "leaving"], "answer": 0, "explanation": "Present simple"}, {"type": "mcq", "q": "Money paid in advance to confirm a hotel booking is called a:", "options": ["deposit", "tip", "fine"], "answer": 0, "explanation": "Deposit"}, {"type": "mcq", "q": "A guest who arrives without a prior reservation is called a:", "options": ["walk-in guest", "VIP guest", "tour operator"], "answer": 0, "explanation": "Walk-in"}, {"type": "mcq", "q": "The document showing charges for a guest's stay is a:", "options": ["folio / bill", "visa", "timetable"], "answer": 0, "explanation": "Folio"}, {"type": "mcq", "q": "'I look forward to ___ you at our resort soon.'", "options": ["welcoming", "welcome", "welcomed"], "answer": 0, "explanation": "look forward to + -ing"}, {"type": "tf", "q": "'Check-in' refers to leaving a hotel and paying the final bill.", "options": ["True", "False"], "answer": 1, "explanation": "False — that is check-out"}, {"type": "tf", "q": "'Overbooking' happens when a hotel accepts more reservations than available rooms.", "options": ["True", "False"], "answer": 0, "explanation": "True"}, {"type": "tf", "q": "'Complimentary' means provided free of charge.", "options": ["True", "False"], "answer": 0, "explanation": "True"}, {"type": "essay", "q": "Difference between a Twin Room and a Double Room?", "modelAnswer": "A Twin Room has two separate single beds; a Double Room has one large bed (queen or king) for two people.", "explanation": "Room types"}, {"type": "essay", "q": "Translate into polite English: 'أهلاً بحضرتك في فندقنا، هل لديك حجز مسبق؟'", "modelAnswer": "Welcome to our hotel. Do you have a reservation?", "explanation": "Reception"}], "french": [{"type": "mcq", "q": "Le soir, pour saluer un client qui arrive à l'hôtel, on dit:", "options": ["Bonsoir", "Bonjour", "À demain"], "answer": 0, "explanation": "Salutation"}, {"type": "mcq", "q": "La personne qui accueille les clients à la réception est:", "options": ["réceptionniste", "cuisinier", "jardinier"], "answer": 0, "explanation": "Réception"}, {"type": "mcq", "q": "Complétez : 'Comment puis-je vous ___ ?'", "options": ["aider", "manger", "dormir"], "answer": 0, "explanation": "Service"}, {"type": "mcq", "q": "Une chambre avec deux lits séparés s'appelle:", "options": ["twin (à deux lits)", "simple", "double"], "answer": 0, "explanation": "Chambres"}, {"type": "mcq", "q": "Pour demander le prix d'une chambre, le client dit:", "options": ["Quel est le tarif de la chambre ?", "Où est la piscine ?", "Quelle heure est-il ?"], "answer": 0, "explanation": "Tarif"}, {"type": "mcq", "q": "Choisissez la bonne conjugaison : 'Nous ___ dans un hôtel cinq étoiles.'", "options": ["réservons", "réservez", "réservent"], "answer": 0, "explanation": "Nous + -ons"}, {"type": "mcq", "q": "La formule 'Pension complète' inclut:", "options": ["la chambre et les trois repas", "seulement la chambre", "chambre et petit-déjeuner"], "answer": 0, "explanation": "Pension complète"}, {"type": "mcq", "q": "Choisissez le bon article : '___ avion décolle à huit heures.'", "options": ["L'", "Le", "La"], "answer": 0, "explanation": "Élision devant voyelle"}, {"type": "mcq", "q": "Le contraire de 'l'arrivée' est:", "options": ["le départ", "l'entrée", "le séjour"], "answer": 0, "explanation": "Départ"}, {"type": "tf", "q": "La 'réception' est l'endroit où les clients mangent le déjeuner.", "options": ["Vrai", "Faux"], "answer": 1, "explanation": "Faux"}, {"type": "tf", "q": "En français, pour parler à un client avec respect, on utilise 'vous'.", "options": ["Vrai", "Faux"], "answer": 0, "explanation": "Vrai"}, {"type": "tf", "q": "Le 'bagagiste' aide les clients à porter leurs valises.", "options": ["Vrai", "Faux"], "answer": 0, "explanation": "Vrai"}, {"type": "essay", "q": "Quelle est la différence entre 'demi-pension' et 'pension complète' ?", "modelAnswer": "Demi-pension = chambre + petit-déjeuner + 1 repas; Pension complète = chambre + petit-déjeuner + déjeuner + dîner.", "explanation": "Restauration"}, {"type": "essay", "q": "Traduisez en français : 'هل لديك حجز مسبق؟'", "modelAnswer": "Avez-vous une réservation ? / Vous avez une réservation ?", "explanation": "Réception"}], "history": [{"type": "mcq", "q": "يُطلق على عصر الدولة الحديثة في تاريخ مصر القديم اسم:", "options": ["عصر المجد الحربي والإمبراطورية", "عصر بناة الأهرام", "عصر الرخاء الاقتصادي"], "answer": 0, "explanation": "الدولة الحديثة"}, {"type": "mcq", "q": "أول من دعا إلى التوحيد وعبادة 'آتون' هو الملك:", "options": ["إخناتون (أمنحتب الرابع)", "تحتمس الثالث", "رمسيس الثاني"], "answer": 0, "explanation": "تل العمارنة"}, {"type": "mcq", "q": "الخط المصري القديم الذي كان يُعرف بخط رجال الدين واستخدم للكتابة على البردي:", "options": ["الهيراطيقية", "الهيروغليفية", "الديموطيقية"], "answer": 0, "explanation": "الخطوط المصرية"}, {"type": "mcq", "q": "الملك الذي أمر بحفر قناة 'سيزوستريس' في الدولة الوسطى:", "options": ["سنوسرت الثالث", "أمنمحات الثالث", "خوفو"], "answer": 0, "explanation": "الدولة الوسطى"}, {"type": "mcq", "q": "معبد إلهي مخصص لعبادة الإله آمون وليس معبداً جنائزياً:", "options": ["معبد الكرنك", "معبد حتشبسوت", "معبد الرامسيوم"], "answer": 0, "explanation": "أنواع المعابد"}, {"type": "mcq", "q": "العالم الفرنسي الذي فك رموز حجر رشيد عام 1822م:", "options": ["جان فرانسوا شامبليون", "هوارد كارتر", "أوجست مارييت"], "answer": 0, "explanation": "فك الرموز"}, {"type": "mcq", "q": "المعاهدة التاريخية الأولى للسلام وقعت بين رمسيس الثاني وملك:", "options": ["الحيثيين", "الآشوريين", "الفرس"], "answer": 0, "explanation": "معركة قادش"}, {"type": "mcq", "q": "الخط المصري الشعبي الذي استخدم في المعاملات اليومية في العصور المتأخرة:", "options": ["الديموطيقية", "الهيروغليفية", "الهيراطيقية"], "answer": 0, "explanation": "الديموطيقية"}, {"type": "mcq", "q": "إله الحكمة والكتابة والمعرفة في مصر القديمة:", "options": ["تحوت (جحوتي)", "أنوبيس", "سوبك"], "answer": 0, "explanation": "المعبودات"}, {"type": "mcq", "q": "يرمز 'مفتاح الحياة (عنخ)' في الفن المصري القديم إلى:", "options": ["الحياة الأبدية", "الحرب والانتصار", "الزراعة فقط"], "answer": 0, "explanation": "الرموز"}, {"type": "tf", "q": "يُنسب توحيد القطرين وبناء عاصمة 'منف' إلى الملك مينا (نعرمر).", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "tf", "q": "تقع مقبرة توت عنخ آمون في منطقة سقارة.", "options": ["صح", "خطأ"], "answer": 1, "explanation": "خطأ — في وادي الملوك بالأقصر"}, {"type": "tf", "q": "كانت 'ماعت' رمزاً للعدالة والحقيقة والنظام الكوني.", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "essay", "q": "قارن بين المعبد الجنائزي ومعبد الإله مع ذكر مثال لكل منهما.", "modelAnswer": "الجنائزي لإقامة الشعائر على روح الملك (مثل معبد حتشبسوت)؛ ومعبد الإله للعبادة والقرابين (مثل معبد الكرنك).", "explanation": "العمارة الدينية"}, {"type": "essay", "q": "لماذا يُعد حجر رشيد نقطة تحول فاصلة في علم المصريات؟", "modelAnswer": "لأنه احتوى على نص واحد بثلاثة خطوط (الهيروغليفية، الديموطيقية، اليونانية القديمة) مما أتاح فك رموز الكتابة المصرية.", "explanation": "حجر رشيد"}], "management": [{"type": "mcq", "q": "أي أداة تساعد مدير المبيعات الفندقية على مقارنة الأداء الفعلي بالمستهدف شهرياً؟", "options": ["موازنة تقديرية", "وصف وظيفي", "خريطة تنظيمية"], "answer": 0, "explanation": "الرقابة والموازنات"}, {"type": "mcq", "q": "القرار غير المبرمج هو:", "options": ["قرار استثنائي لحدث نادر مثل إغلاق مطار", "قرار يومي مكتوب في اللائحة", "جدول ورديات ثابت"], "answer": 0, "explanation": "اتخاذ القرار"}, {"type": "mcq", "q": "ما جوهر الإدارة بالأهداف (MBO)؟", "options": ["الاتفاق المشترك على أهداف قابلة للقياس ومتابعتها", "فرض حصص عشوائية", "إلغاء التقييم"], "answer": 0, "explanation": "MBO"}, {"type": "mcq", "q": "في مصفوفة SWOT، يُصنّف ارتفاع أسعار الوقود عالمياً ضمن:", "options": ["التهديدات", "نقاط القوة", "نقاط الضعف"], "answer": 0, "explanation": "البيئة الخارجية"}, {"type": "mcq", "q": "الخطوة التي تأتي مباشرة بعد تحديد المشكلة في نموذج اتخاذ القرار:", "options": ["تحديد معايير القرار", "تنفيذ الحل", "الرقابة اللاحقة"], "answer": 0, "explanation": "مراحل القرار"}, {"type": "mcq", "q": "الميزة الأبرز للهيكل المصفوفي في المشروعات السياحية:", "options": ["مرونة استخدام الكفاءات عبر أكثر من مشروع", "انعدام التنسيق", "إلغاء المديرين"], "answer": 0, "explanation": "الهياكل التنظيمية"}, {"type": "mcq", "q": "مؤشر رقابة علاجية نموذجية:", "options": ["تحليل شكاوى الشهر الماضي لتعديل التدريب", "فحص صلاحية المواد قبل الطهي", "مراجعة الحجز قبل الوصول"], "answer": 0, "explanation": "أنواع الرقابة"}, {"type": "mcq", "q": "الذي يميز السلطة التنفيذية عن الاستشارية:", "options": ["التنفيذية تملك حق إصدار أوامر ملزمة للتابعين", "التنفيذية تقدم نصحاً فقط", "لا فرق بينهما"], "answer": 0, "explanation": "السلطة"}, {"type": "mcq", "q": "أسلوب يعالج مقاومة التغيير بفاعلية على المدى الطويل:", "options": ["إشراك العاملين مبكراً وشرح مبررات التغيير", "إخفاء المعلومات", "تهديد العاملين"], "answer": 0, "explanation": "إدارة التغيير"}, {"type": "mcq", "q": "الخطر الرئيسي للرقابة المفرطة على فرق الضيافة:", "options": ["تعطيل المبادرة وتأخير خدمة النزيل", "زيادة الابتكار الفوري", "خفض التكاليف تلقائياً"], "answer": 0, "explanation": "الرقابة"}, {"type": "tf", "q": "تركز الإدارة العلمية على مستوى الورشة والتشغيل أكثر من الهياكل العليا.", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "tf", "q": "اللامركزية تعني بالضرورة إلغاء الرقابة المالية.", "options": ["صح", "خطأ"], "answer": 1, "explanation": "خطأ"}, {"type": "tf", "q": "القيادة التحويلية تعتمد على إلهام الفريق وتغيير التوقعات.", "options": ["صح", "خطأ"], "answer": 0, "explanation": "صح"}, {"type": "essay", "q": "ما الفرق بين الإدارة العامة وإدارة الأعمال؟", "modelAnswer": "الإدارة العامة تهدف لتقديم خدمة ويُقاس نجاحها برضا الجمهور؛ وإدارة الأعمال تهدف للربح وتعمل في جو تنافسي.", "explanation": "سؤال فاينل مهم"}, {"type": "essay", "q": "اذكر وظائف الإدارة الأساسية بالترتيب وركائز التوجيه.", "modelAnswer": "الوظائف: التخطيط، التنظيم، التوجيه، الرقابة. ركائز التوجيه: القيادة، التحفيز، الاتصال.", "explanation": "سؤال فاينل مهم جداً"}]};
+
+  const norm = (s) => String(s || "").toLowerCase().replace(/[\u064B-\u065F\u0670]/g, "").replace(/\s+/g, " ").trim();
+
+  if (typeof BANK === "object" && BANK) {
+    Object.entries(EXTRA_BANK).forEach(([key, extraList]) => {
+      if (!BANK[key] || !Array.isArray(BANK[key].questions)) return;
+      const existing = BANK[key].questions;
+      const seen = new Set(existing.map(q => `${q.type}|${norm(q.q)}`));
+      extraList.forEach(q => {
+        const k = `${q.type}|${norm(q.q)}`;
+        if (!seen.has(k)) {
+          seen.add(k);
+          existing.push(q);
+        }
+      });
+    });
+  }
+
+  function buildImportantQuestionsSectionHtml(itemId) {
+    const subj = (typeof BANK === "object" && BANK[itemId]) ? BANK[itemId] : null;
+    if (!subj || !Array.isArray(subj.questions)) return "";
+    const isForeign = typeof FOREIGN_SUBJECTS !== "undefined" && FOREIGN_SUBJECTS.has(itemId);
+    const dirAttr = isForeign ? ' dir="ltr" class="ltr-text"' : "";
+
+    const extra = EXTRA_BANK[itemId] || [];
+    const featured = extra.length ? extra.slice(0, 8) : subj.questions.slice(0, 6);
+    if (!featured.length) return "";
+
+    const heading = isForeign
+      ? "Important Exam Questions & Model Answers"
+      : "أسئلة مهمة ومحلولة (مراجعة قبل الامتحان)";
+
+    const cards = featured.map((q, i) => {
+      const ans = q.type === "essay" ? q.modelAnswer : (q.options ? q.options[q.answer] : "");
+      const tag = q.type === "essay" ? (isForeign ? "Essay" : "مقالي") : (q.type === "tf" ? (isForeign ? "T/F" : "صح/خطأ") : (isForeign ? "MCQ" : "اختيارات"));
+      return `
+        <div class="mini-q-card"${dirAttr}>
+          <span class="mini-q-tag">${tag}</span>
+          <div class="text-sm font-extrabold text-amber-200">${i + 1}. ${q.q}</div>
+          <div class="answer-chip">${isForeign ? "Answer" : "الإجابة"}: ${ans}${q.explanation ? ` — ${q.explanation}` : ""}</div>
+        </div>
+      `;
+    }).join("");
+
+    return `<section class="mt-4 pt-3 border-t border-amber-500/25"><h4${dirAttr}>${heading}</h4>${cards}</section>`;
+  }
+
+  const origBuildSectionHtml = window.buildSectionHtml;
+  if (typeof origBuildSectionHtml === "function") {
+    const wrapped = function(item, sec) {
+      const base = origBuildSectionHtml(item, sec);
+      if (!item) return base;
+      if (sec === "full" || sec === "overview") {
+        return base + buildImportantQuestionsSectionHtml(item.id);
+      }
+      return base;
+    };
+    window.buildSectionHtml = wrapped;
+  }
+
+  const origRenderReaderContent = window.renderReaderContent;
+  const readerBody = document.getElementById("readerBody");
+  if (readerBody && typeof PDF_SUMMARIES !== "undefined") {
+    const origOpenReader = window.openReader;
+    if (typeof origOpenReader === "function") {
+      window.openReader = function(id) {
+        origOpenReader(id);
+        const item = PDF_SUMMARIES.find(p => p.id === id);
+        if (item && !readerBody.querySelector("section.mt-4")) {
+          readerBody.insertAdjacentHTML("beforeend", buildImportantQuestionsSectionHtml(id));
+        }
+      };
+    }
+  }
+
+  // Refresh exam dropdown counts if already rendered
+  const subjSelect = document.getElementById("subjectSelect");
+  if (subjSelect && typeof BANK === "object") {
+    const cur = subjSelect.value;
+    subjSelect.innerHTML = Object.entries(BANK).map(([k, v]) => `<option value="${k}">${v.name} (${v.questions.length} سؤال)</option>`).join("");
+    if (cur && BANK[cur]) subjSelect.value = cur;
+  }
+})();
+</script>
+
 </body>
 </html>
