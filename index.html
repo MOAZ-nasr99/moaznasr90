@@ -334,7 +334,7 @@
           </span>
           <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">بوابة الاختبارات وملخصات PDF</h1>
           <p class="text-slate-300/80 text-sm leading-relaxed">
-            أدخل كود الدخول لفتح <span class="text-amber-300 font-bold">9 مواد (5 صفحات لكل مادة)</span> وبنك أسئلة فريد من <span class="text-amber-300 font-bold">60+ سؤالاً بدون تكرار</span>.
+            أدخل كود الدخول لفتح <span class="text-amber-300 font-bold">10 مواد (5 صفحات لكل مادة)</span> وبنك أسئلة فريد من <span class="text-amber-300 font-bold">60+ سؤالاً بدون تكرار</span>.
           </p>
         </div>
 
@@ -371,10 +371,10 @@
     <section id="mainApp" class="hidden w-full fade-in">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-500/20">
         <div class="flex flex-wrap gap-2">
-          <button data-tab="pdfs" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold gold-gradient text-[#070d19] shadow-md shadow-amber-500/15 cursor-pointer transition">📚 ملخصات PDF (9 مواد • 5 صفحات)</button>
+          <button data-tab="pdfs" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold gold-gradient text-[#070d19] shadow-md shadow-amber-500/15 cursor-pointer transition">📚 ملخصات PDF (10 مواد • 5 صفحات)</button>
           <button data-tab="exams" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#0d1629] text-slate-200 border border-amber-500/25 hover:border-amber-400/60 cursor-pointer transition">📝 الامتحانات (60+ سؤال بدون تكرار)</button>
         </div>
-        <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-slate-300">الامتحانات المنجزة: <span id="completedCount" class="text-amber-300 font-black">0 / 9</span></div>
+        <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-slate-300">الامتحانات المنجزة: <span id="completedCount" class="text-amber-300 font-black">0 / 10</span></div>
       </div>
 
       <!-- تبويب الملخصات -->
@@ -482,7 +482,7 @@
   <script>
     const RTDB_URL = "https://moaz-8a0f0-default-rtdb.firebaseio.com";
     const FOREIGN_SUBJECTS = new Set(["esp", "french", "german", "italian"]);
-    const ARABIC_SUBJECTS = new Set(["etiquette", "tourism", "history", "management", "economics"]);
+    const ARABIC_SUBJECTS = new Set(["etiquette", "tourism", "intro_tourism", "history", "management", "economics"]);
 
     function build5PagesRichHtml(subjectTitle, p1, p2, p3, p4, p5, comparisons, isForeign = false) {
       const dirAttr = isForeign ? ' dir="ltr" class="ltr-text"' : "";
@@ -761,6 +761,34 @@
         }
       },
       {
+        id: "intro_tourism",
+        title: "ملخص مدخل إلى علم السياحة VIP",
+        pages: "5 صفحات",
+        icon: "🧭",
+        desc: "نص PDF كامل من منهج مدخل إلى علم السياحة: النشأة والتعريفات، العلاقات بالعلوم، الأنماط، المعوقات والعوامل، العرض السياحي، والبطالة.",
+        stats: [{ val: "5 فصول", lbl: "المنهج" }, { val: "24h - سنة", lbl: "السائح" }, { val: "1845", lbl: "توماس كوك" }, { val: "60 سؤال", lbl: "بنك فريد" }],
+        comparisons: [
+          { pair: "السائح vs قاصدو النزهة vs المهاجر", diff: "السائح: أكثر من 24 ساعة حتى سنة؛ قاصدو النزهة: أقل من 24 ساعة؛ المهاجر: حركة طويلة الأجل للإقامة أو العمل." },
+          { pair: "النقل الجوي المنتظم vs الطيران العارض (شارتر)", diff: "المنتظم يعمل بجداول ثابتة؛ العارض ظهر في الستينات وخاصة إنجلترا ويمثل نسبة كبيرة في السياحة الاجتماعية." }
+        ],
+        sections: {
+          overview: `<ul><li><strong>النشأة:</strong> ظهر دافع السفر للمتعة في نهاية الإمبراطورية الرومانية، وعاد في عصر النهضة، وتوسع في النصف الثاني من القرن العشرين.</li><li><strong>المسافر أعم:</strong> المسافر أشمل من الزائر، والزائر أشمل من السائح.</li></ul>`,
+          rules: `<ul><li>يُستثنى من السياح: الدبلوماسيون، القوات المسلحة، الترانزيت، المهاجرون، وطواقم الطائرات/البواخر.</li><li>العمولة التاريخية لتوماس كوك (1845): 5%.</li></ul>`,
+          tables: `<table><thead><tr><th>البند</th><th>المؤشر / المعيار</th></tr></thead><tbody><tr><td>السياحة الترفيهية</td><td>أكثر من 50%</td></tr><tr><td>السياحة الثقافية</td><td>حوالي 10%</td></tr><tr><td>رجال الأعمال في مصر</td><td>حوالي 30%</td></tr><tr><td>الإقليمية في غرب أوروبا</td><td>حوالي 60%</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">أزمة 2009 أثرت بوضوح على الإيرادات العالمية والنمو الإقليمي؛ ولا يُعد مسافرو الترانزيت أو الدبلوماسيون سياحاً.</div>`,
+          pages5: build5PagesRichHtml("مدخل إلى علم السياحة", ["نشأة السياحة وتعريفاتها."], [{ q: "قاصدو النزهة يمكثون أقل من 24 ساعة.", ans: "صح", note: "مؤتمر روما" }], [{ q: "أول وكالة سفر بالمعنى الحقيقي (1845):", opts: ["توماس كوك", "زرياب", "ماكسويل"], ans: "توماس كوك" }], [{ q: "ما المقصود بسياحة الحوافز؟", a: "برامج سفر تكافئ بها المؤسسات العاملين لتحفيز الأداء." }], ["السياحة صناعة خدمية كثيفة العمالة."], [{ pair: "السائح vs قاصدو النزهة", diff: "مبيت vs أقل من 24 ساعة." }]),
+          pdfFull: `<h4>ملخص مدخل إلى علم السياحة (VIP) — النص الكامل للـ PDF</h4>
+      <ul>
+        <li><strong>النشأة والتعريفات:</strong> انتقال مؤقت لا يقل عن 24 ساعة ولا يزيد عن عام لغير العمل أو الإقامة الدائمة؛ قاصدو النزهة أقل من 24 ساعة.</li>
+        <li><strong>المستثنون:</strong> القوات المسلحة الأجنبية، الدبلوماسيون، مسافرو الترانزيت، المهاجرون، طالبو اللجوء، أطقم الطائرات/البواخر، والطلاب على نفقة الدولة المضيفة.</li>
+        <li><strong>العلاقات بالعلوم والأنماط:</strong> الاقتصاد (الدخل والادخار والمضاعف)، السياسة، الثقافة، التسويق، والبيئة. الأنماط: الترفيهية (>50%)، الثقافية (~10%)، رجال الأعمال في مصر (~30%)، الإقليمية في غرب أوروبا (~60%)، العلاجية، الجذور، المغامرات، الفضائية، والحوافز.</li>
+        <li><strong>المعوقات والعوامل:</strong> معوقات طبيعية وغير طبيعية (أزمة 2009)، عوامل الازدهار (العطلة السنوية، التكنولوجيا، النقابات، الإعلام)، ومشكلات الدول النامية (الموسمية، البنية التحتية، الأمن، الأوبئة).</li>
+        <li><strong>العرض السياحي والبطالة:</strong> مكونات طبيعية (مناخ، تضاريس، مياه) وغير طبيعية (إيواء، نقل منتظم وشارتر، شركات سياحة — توماس كوك 1845 بعمولة 5%)، ودور السياحة في تشغيل العمالة.</li>
+      </ul>`,
+          bank: ""
+        }
+      },
+      {
         id: "economics",
         title: "ملخص مبادئ الاقتصاد VIP",
         pages: "5 صفحات",
@@ -1018,6 +1046,13 @@
       { type: "essay", q: "What do you say to apologize to a guest?", modelAnswer: "I am so sorry for the inconvenience.", explanation: "Complaint apology" }
     ];
 
+    const INTRO_TOURISM_EXTRA_QUESTIONS = [
+      { type: "mcq", q: "الحد الأدنى لمدة إقامة السائح في التعريف المتكامل هو:", options: ["24 ساعة", "12 ساعة", "أسبوع"], answer: 0, explanation: "24 ساعة إلى عام" },
+      { type: "mcq", q: "تستحوذ السياحة الترفيهية دولياً على:", options: ["أكثر من 50%", "أقل من 5%", "15% فقط"], answer: 0, explanation: "أكثر من 50%" },
+      { type: "mcq", q: "تشكل سياحة رجال الأعمال في مصر حوالي:", options: ["30%", "5%", "80%"], answer: 0, explanation: "حوالي 30%" },
+      { type: "essay", q: "اذكر ثلاث فئات تُستثنى من عدّها سياحاً.", modelAnswer: "الدبلوماسيون، مسافرو الترانزيت، وأطقم الطائرات أو البواخر.", explanation: "التعريفات الإحصائية" }
+    ];
+
     const BANK = {
       etiquette: {
         name: "الإتيكيت والبروتوكول",
@@ -1102,6 +1137,16 @@
           { topic: "تحليل SWOT", a: "نقاط القوة والضعف والفرص والتهديدات" },
           { topic: "الرقابة", a: "الوظيفة الإدارية الأخيرة لقياس الأداء" }
         ], MGMT_EXTRA_QUESTIONS, true)
+      },
+      intro_tourism: {
+        name: "مدخل إلى علم السياحة",
+        questions: build60UniqueQuestions("مدخل إلى علم السياحة", "ملخص مدخل إلى علم السياحة VIP", [
+          { topic: "مؤتمر روما 1963", a: "التمييز بين السائح وقاصدي النزهة" },
+          { topic: "توماس كوك", a: "تأسيس وكالة سفر عام 1845 بعمولة 5%" },
+          { topic: "الطيران العارض", a: "نقل جوي غير منتظم ظهر في الستينات" },
+          { topic: "الموسمية السياحية", a: "تذبذب الطلب وفق فصول السنة" },
+          { topic: "سياحة الحوافز", a: "رحلات تكريمية لتحفيز فرق العمل" }
+        ], INTRO_TOURISM_EXTRA_QUESTIONS, true)
       },
       economics: {
         name: "مبادئ الاقتصاد",
